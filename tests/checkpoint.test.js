@@ -98,6 +98,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
   await page.keyboard.press('Escape');
   if (await page.locator('#fullscreen').isVisible()) {
     await page.getByRole('button', { name: 'Full screen', exact: true }).click();
+    await page.locator('#exit-fullscreen').waitFor();
     assert.equal(await page.locator('.masthead').isVisible(), false);
     assert.equal(await page.locator('.controls').isVisible(), false);
     await page.keyboard.press('ArrowRight');

@@ -88,3 +88,5 @@
 - Removed programmatic heading outlines, retained neutral focus indicators on controls and hid navigation menus in fullscreen. Widened and top-aligned the presentation canvas and rebuilt scene 12 around the requestor report and applied examples.
 - Cloud Chromium passed the staged suite, including arrow navigation, fullscreen controls, redirect, all seven behaviour selections, viewport coverage and representative accessibility checks.
 - Next action: confirm the GitHub Pages run and compare the published UI files with this commit.
+
+- The first CI run sampled menu visibility before Chromium had entered fullscreen. The test now waits for the fullscreen-only exit control before asserting that both menus are hidden.
