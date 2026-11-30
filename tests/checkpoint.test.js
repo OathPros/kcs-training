@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { extname, join } from 'node:path';
+import test from 'node:test';
+import { chromium } from 'playwright';
+import { scenes } from '../data/course.js';
+
+test('Curriculum, storyboard and coverage map all scenes and preserve the schedule', async () => {
+  const files = await Promise.all([
+    'KCS_Knowledge_Worker_Training_Content_Outline.md',
+    'KCS_Interactive_Training_Scene_by_Scene_Build_Specification.md',
+    'scene-coverage.json',
+  ].map(file => readFile('docs/' + file, 'utf8')));
+  const [curriculum, storyboard, ledger] = [files[0], files[1], JSON.parse(files[2])];
+  const ids = Array.from({ length: 64 }, (_, i) => i + 1);
+  const source = [...curriculum.matchAll(/^## Slide (\d+) — (.+)$/gm)];
+  assert.deepEqual(source.map(match => Number(match[1])), ids);
+  assert.deepEqual([...storyboard.matchAll(/^## Scene (\d+) \/ /gm)].map(match => Number(match[1])), ids);
+  assert.deepEqual(ledger.scenes.map(scene => scene.slide), ids);
+  assert.deepEqual(ledger.scenes.map(scene => scene.sourceTitle), source.map(match => match[2]));
+  assert.deepEqual(Array.from({ length: 9 }, (_, i) => ledger.scenes
+    .filter(scene => scene.module === i + 1)
+    .reduce((sum, scene) => sum + scene.durationMinutes, 0)), [15, 15, 20, 25, 20, 45, 15, 45, 15]);
+  assert.equal(ledger.instructionMinutes + ledger.breakMinutes, ledger.totalMinutes);
+  assert.equal(ledger.totalMinutes, 225);
+  assert.match(storyboard, /Pause at Scene 45 after debrief/);
+  for (const scene of scenes) {
+    const section = curriculum.split(/^## Slide \d+ — .+$/m)[scene.slide];
+    if (scene.slide === 1) assert.deepEqual(scene.details, section.trim().split('\n').map(line => line.slice(2)));
+    assert.equal(scene.id, ledger.scenes[scene.slide - 1].id);
+  }
+});
+
+test('Staged Pages checkpoint works at the repository subpath', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'kcs-pages-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  execFileSync('bash', ['scripts/stage-pages.sh', join(directory, 'kcs-training')]);
+  assert.deepEqual((await readdir(join(directory, 'kcs-training'))).sort(), ['css', 'data', 'index.html', 'js']);
+  const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' };
+  const server = createServer(async (request, response) => {
+    const url = new URL(request.url, 'http://localhost');
+    const file = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
+    try {
+      const body = await readFile(join(directory, file));
+      response.writeHead(200, { 'Content-Type': mime[extname(file)] });
+      response.end(body);
+    } catch {
+      response.writeHead(404).end();
+    }
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  const browser = await chromium.launch({ executablePath: process.env.KCS_CHROMIUM });
+  t.after(() => browser.close());
+  const context = await browser.newContext({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const url = `http://127.0.0.1:${server.address().port}/kcs-training/`;
+  await context.route('**/*', route => route.request().url().startsWith(url) ? route.continue() : route.abort());
+  await page.goto(url + '#scene-64');
+  await page.getByRole('heading', { name: scenes[0].headline }).waitFor();
+  assert.equal(new URL(page.url()).hash, '#scene-01');
+  assert.equal(await page.getByRole('button', { name: 'Next scene' }).count(), scenes.length > 1 ? 1 : 0);
+  await page.keyboard.press('Space');
+  await page.getByText('Confirms resolution', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Capture the article' }).click();
+  await page.getByText('Ready for reuse', { exact: true }).waitFor();
+  await page.reload();
+  await page.getByRole('button', { name: 'Show reuse' }).waitFor();
+  await page.getByRole('button', { name: 'Facilitator notes' }).click();
+  assert.equal(await page.getByText(scenes[0].facilitator[0], { exact: true }).count(), 0);
+  const popupEvent = context.waitForEvent('page');
+  await page.getByRole('link', { name: 'Open presenter window' }).click();
+  const presenter = await popupEvent;
+  await presenter.getByText(scenes[0].facilitator[0], { exact: true }).waitFor();
+  await page.bringToFront();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#notes').evaluate(node => node === document.activeElement), true);
+  await presenter.getByRole('button', { name: 'Show reuse' }).click();
+  await page.getByText('Reuses article', { exact: true }).first().waitFor();
+  assert.equal(await page.getByText('Reuses article', { exact: true }).count(), 3);
+  assert.deepEqual(await page.locator('.practice-line span').allTextContents(), ['Search', 'Reuse', 'Improve', 'Capture']);
+  await presenter.close();
+  await page.getByRole('button', { name: 'Details' }).click();
+  assert.deepEqual(await page.locator('#panel-content li').allTextContents(), scenes[0].details);
+  await page.keyboard.press('Escape');
+  if (await page.locator('#fullscreen').isVisible()) {
+    await page.getByRole('button', { name: 'Full screen', exact: true }).click();
+    await page.getByRole('button', { name: 'Exit full screen' }).click();
+  }
+  for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 768], [768, 900], [390, 844], [320, 700]]) {
+    await page.setViewportSize({ width, height });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${width}px overflow`);
+    if (width >= 1366) assert.equal(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight), false, `${width}px canvas requires scrolling`);
+    if (process.env.KCS_SCREENSHOTS && [1366, 390].includes(width)) {
+      await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `scene-01-${width}.png`), fullPage: true });
+    }
+  }
+  await page.getByRole('button', { name: 'Bookmark', exact: true }).click();
+  await page.getByRole('button', { name: 'Course overview' }).click();
+  await page.getByRole('button', { name: 'Show bookmarks' }).click();
+  await page.getByRole('searchbox').fill('absent phrase');
+  await page.getByText('No matching scenes').waitFor();
+  await page.getByRole('searchbox').fill('ticketing environment');
+  await page.getByRole('link', { name: 'Module 1 / Welcome to KCS' }).waitFor();
+  await page.getByRole('button', { name: 'Reset scene' }).click();
+  await page.getByRole('button', { name: 'Resolve the ticket' }).waitFor();
+  await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  assert.equal(await page.getByText('Reuses article', { exact: true }).count(), 3);
+  await page.getByRole('button', { name: 'Presentation', exact: true }).click();
+  await page.getByRole('button', { name: 'Resolve the ticket' }).waitFor();
+  assert.deepEqual(errors, []);
+});

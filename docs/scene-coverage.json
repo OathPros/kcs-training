@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Initial implementation ledger; no application or tests executed. Track local release verification separately.",
+  "description": "Implementation coverage for the 64-scene curriculum. Track local release verification separately.",
   "sceneCount": 64,
   "moduleCount": 9,
   "instructionMinutes": 215,
@@ -16,8 +16,10 @@
       "durationMinutes": 2,
       "objective": "Understand the purpose of the training and why it changes daily work.",
       "acceptance": "Final state shows both immediate resolution and benefit to the next agent; all four action words are legible.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud: tests/checkpoint.test.js passed both tests. Chromium checked each reveal, final reuse network, keyboard, refresh, source details, presenter synchronization, fullscreen, bookmark, search, reset, Explore and an allowlisted artifact under /kcs-training/. No canvas overflow at three standard projector sizes. Visually reviewed final state at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {

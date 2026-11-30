@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+target="${1:?Specify an empty destination directory}"
+mkdir -p "$target"
+if [[ -n "$(find "$target" -mindepth 1 -print -quit)" ]]; then
+  printf '%s\n' 'Pages staging requires an empty destination directory' >&2
+  exit 1
+fi
+files=(
+  index.html
+  css/course.css
+  data/course.js
+  js/app.js
+  js/elements.js
+  js/models/network.js
+)
+for file in "${files[@]}"; do
+  install -Dm644 "$file" "$target/$file"
+done

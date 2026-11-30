@@ -43,3 +43,9 @@ Perform the verification plan, fix issues, and deliver the running application, 
 ## Package decisions
 
 The original curriculum is retained byte-for-byte. The design specification and storyboard were revised to replace the older navy/indigo palette, remove placeholder allowances, align rendered headlines with the style guide and require private presenter controls. This package retains the source's 225-minute schedule, rather than compressing it into a 90-minute session. It defines complete fictional training cases, not a verified replica of Halo. The institution-specific configuration and actual demonstration assets must be confirmed before release. No application code has been generated or tested by assembling this package.
+
+## Running the application in Codex Cloud
+
+The site has no runtime dependencies. Serve the repository from a static server for development. GitHub Actions packages only the files listed in `scripts/stage-pages.sh`, which use relative paths under `/kcs-training/`.
+
+For matching CI checks, use Node 24, run `npm ci` and `npx playwright install chromium`, then run `npm test`. In Codex Cloud with system Chromium, use `KCS_CHROMIUM=/usr/bin/chromium npm test`. Set `KCS_SCREENSHOTS` to an existing output directory to retain the opening review captures. The course overview lists completed runtime scenes. The full curriculum and implementation evidence are in `docs/`.

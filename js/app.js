@@ -1,0 +1,259 @@
+import { scenes } from '../data/course.js';
+import { element, list } from './elements.js';
+import { renderNetwork } from './models/network.js';
+
+const root = document.querySelector('#kcs-course');
+const get = id => root.querySelector('#' + id);
+const presenter = new URLSearchParams(location.search).has('presenter');
+const panel = get('panel');
+const panelContent = get('panel-content');
+const storageKey = 'york-kcs-course-v1';
+const initialState = () => ({ scene: scenes[0].id, reveals: {}, bookmarks: [], mode: 'presentation' });
+let state = initialState();
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (saved?.reveals && Array.isArray(saved.bookmarks)) state = { ...state, ...saved };
+} catch {
+  // Continue with in-memory progress when storage is unavailable.
+}
+
+const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel(storageKey) : null;
+const findScene = id => scenes.find(scene => scene.id === id);
+let scene = findScene(location.hash.slice(1)) || findScene(state.scene) || scenes[0];
+let opener;
+
+function save() {
+  state.scene = scene.id;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  } catch {
+    // In-memory progress remains available.
+  }
+}
+
+function sync() {
+  channel?.postMessage({ type: 'state', scene: scene.id, reveals: state.reveals });
+}
+
+function step() {
+  const value = state.reveals[scene.id];
+  return Number.isInteger(value) ? Math.max(0, Math.min(value, scene.steps.length)) : 0;
+}
+
+function render() {
+  const number = scenes.indexOf(scene) + 1;
+  get('canvas').classList.toggle('dark', scene.dark === true);
+  get('module').textContent = `Module ${scene.module} / ${scene.moduleTitle}`;
+  get('headline').textContent = scene.headline;
+  get('topic').textContent = scene.topic ?? '';
+  get('topic').hidden = !scene.topic;
+  get('intro').textContent = scene.intro ?? '';
+  get('intro').hidden = !scene.intro;
+  get('visual').replaceChildren(renderNetwork(state.mode === 'explore' && !presenter ? scene.steps.length : step()));
+  get('position').textContent = `Scene ${scene.slide} of ${scenes.length}`;
+  get('progress').max = scenes.length;
+  get('progress').value = number;
+  get('previous').hidden = number === 1;
+  get('next').hidden = number === scenes.length;
+  get('reveal').hidden = state.mode === 'explore' && !presenter || step() === scene.steps.length;
+  get('reveal').textContent = scene.steps[step()]?.control ?? '';
+  get('bookmark').setAttribute('aria-pressed', String(state.bookmarks.includes(scene.id)));
+  get('mode').textContent = state.mode === 'explore' ? 'Presentation' : 'Explore';
+  if (presenter) renderPresenter();
+}
+
+function navigate(id, { historyMethod = 'pushState', focus = true, broadcast = true } = {}) {
+  scene = findScene(id) || scenes[0];
+  history[historyMethod](null, '', '#' + scene.id);
+  get('announcement').textContent = '';
+  render();
+  if (focus) get('headline').focus();
+  save();
+  if (broadcast) sync();
+}
+
+function move(delta) {
+  const index = scenes.indexOf(scene) + delta;
+  if (scenes[index]) navigate(scenes[index].id);
+}
+
+function advance() {
+  if (state.mode === 'explore' && !presenter) {
+    move(1);
+    return;
+  }
+  const next = scene.steps[step()];
+  if (!next) {
+    move(1);
+    return;
+  }
+  const hadFocus = document.activeElement === get('reveal');
+  state.reveals[scene.id] = step() + 1;
+  render();
+  get('announcement').textContent = next.announcement;
+  if (hadFocus && get('reveal').hidden) (get('next').hidden ? get('details') : get('next')).focus();
+  save();
+  sync();
+}
+
+function showPanel(title, content) {
+  if (panel.open) return;
+  opener = document.activeElement;
+  get('panel-title').textContent = title;
+  panelContent.replaceChildren(...content);
+  panel.showModal();
+}
+
+panel.addEventListener('close', () => {
+  if (opener instanceof HTMLElement && !opener.hidden) opener.focus();
+});
+
+function details() {
+  showPanel('Details', [
+    element('h3', scene.sourceTitle),
+    list(scene.details),
+  ]);
+}
+
+function overview() {
+  const input = element('input', undefined, { id: 'scene-search', type: 'search' });
+  const results = element('ul');
+  const empty = element('p', 'No matching scenes', { role: 'status' });
+  const bookmarked = element('button', 'Show bookmarks', { 'aria-pressed': 'false' });
+  const restart = element('button', 'Restart course');
+  const reset = element('button', 'Reset scene');
+  const note = element('p', 'Reset the reveals for the current scene or restart the course from the opening scene');
+  function update() {
+    const query = input.value.toLocaleLowerCase().trim();
+    const marksOnly = bookmarked.getAttribute('aria-pressed') === 'true';
+    const matches = scenes.filter(item =>
+      (!marksOnly || state.bookmarks.includes(item.id)) &&
+      [item.headline, item.sourceTitle, item.moduleTitle, item.intro, ...item.details]
+        .join(' ').toLocaleLowerCase().includes(query));
+    results.replaceChildren(...matches.map(item => {
+      const row = element('li');
+      const link = element('a', `Module ${item.module} / ${item.sourceTitle}`, { href: '#' + item.id });
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        opener = null;
+        panel.close();
+        navigate(item.id);
+      });
+      row.append(link);
+      return row;
+    }));
+    empty.hidden = matches.length > 0;
+  }
+  input.addEventListener('input', update);
+  bookmarked.addEventListener('click', () => {
+    bookmarked.setAttribute('aria-pressed', String(bookmarked.getAttribute('aria-pressed') === 'false'));
+    update();
+  });
+  reset.addEventListener('click', () => {
+    delete state.reveals[scene.id];
+    panel.close();
+    navigate(scene.id, { historyMethod: 'replaceState' });
+  });
+  restart.addEventListener('click', () => {
+    state.reveals = {};
+    panel.close();
+    navigate(scenes[0].id);
+  });
+  update();
+  showPanel('Course overview', [element('label', 'Search scenes', { for: input.id }), input, bookmarked, results, empty, note, reset, restart]);
+}
+
+function notes() {
+  const url = new URL(location.href);
+  url.searchParams.set('presenter', '1');
+  const launch = element('a', 'Open presenter window', { href: url.href, target: 'kcs-presenter', rel: 'noopener' });
+  const recovery = element('a', 'Use presenter view in this tab', { href: url.href });
+  const options = element('ul');
+  for (const link of [launch, recovery]) {
+    const row = element('li');
+    row.append(link);
+    options.append(row);
+  }
+  showPanel('Facilitator notes', [element('p', 'Use a private screen for presenter view'), options]);
+}
+
+function renderPresenter() {
+  get('notes').hidden = true;
+  const aside = element('aside', undefined, { 'aria-label': 'Facilitator notes' });
+  const audience = new URL(location.href);
+  audience.searchParams.delete('presenter');
+  aside.className = 'presenter';
+  aside.append(
+    element('h2', 'Facilitator notes'),
+    element('p', `${scene.durationMinutes} min / ${scene.objective}`),
+    list(scene.facilitator),
+    element('a', 'Return to presentation', { href: audience.href }),
+  );
+  get('visual').append(aside);
+}
+
+channel?.addEventListener('message', ({ data }) => {
+  if (data.type === 'request' && !presenter) sync();
+  if (data.type !== 'state' || !findScene(data.scene)) return;
+  state.reveals = data.reveals;
+  navigate(data.scene, { historyMethod: 'replaceState', focus: false, broadcast: false });
+});
+
+async function fullscreen() {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await root.requestFullscreen();
+  } catch {
+    get('announcement').textContent = 'Full screen is unavailable in this browser window';
+  }
+}
+
+document.addEventListener('fullscreenchange', () => {
+  get('fullscreen').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+});
+get('fullscreen').hidden = !document.fullscreenEnabled;
+get('fullscreen').addEventListener('click', fullscreen);
+get('previous').addEventListener('click', () => move(-1));
+get('next').addEventListener('click', () => move(1));
+get('reveal').addEventListener('click', advance);
+get('overview').addEventListener('click', overview);
+get('details').addEventListener('click', details);
+get('notes').addEventListener('click', notes);
+get('mode').addEventListener('click', () => {
+  state.mode = state.mode === 'explore' ? 'presentation' : 'explore';
+  save();
+  render();
+});
+get('bookmark').addEventListener('click', () => {
+  state.bookmarks = state.bookmarks.includes(scene.id)
+    ? state.bookmarks.filter(id => id !== scene.id) : [...state.bookmarks, scene.id];
+  save();
+  render();
+});
+
+window.addEventListener('hashchange', () => navigate(location.hash.slice(1), { historyMethod: 'replaceState' }));
+document.addEventListener('keydown', event => {
+  if (panel.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.target instanceof HTMLElement && event.target.closest('input, select, textarea, [contenteditable]')) return;
+  if (event.key === ' ' && event.target instanceof HTMLElement && event.target.closest('button, a, summary')) return;
+  const commands = {
+    ArrowRight: () => move(1),
+    ArrowLeft: () => move(-1),
+    ' ': advance,
+    Home: () => navigate(scenes[0].id),
+    End: () => navigate(scenes.at(-1).id),
+    f: fullscreen,
+    m: overview,
+    n: presenter ? () => root.querySelector('.presenter a')?.focus() : notes,
+  };
+  if (Object.hasOwn(commands, event.key.toLowerCase())) {
+    event.preventDefault();
+    commands[event.key.toLowerCase()]();
+  } else if (Object.hasOwn(commands, event.key)) {
+    event.preventDefault();
+    commands[event.key]();
+  }
+});
+
+navigate(scene.id, { historyMethod: 'replaceState', focus: false, broadcast: false });
+if (presenter) channel?.postMessage({ type: 'request' });
