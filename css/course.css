@@ -75,7 +75,7 @@ body:has(#kcs-course) { margin: 0; }
 #kcs-course .network-node span { color: var(--warm-grey); }
 #kcs-course .network-node svg { width: 52px; height: 52px; padding: 10px; border: 1px solid #fa7990; border-radius: 50%; color: #ff99a9; margin-bottom: .3rem; }
 #kcs-course .network-node path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
-#kcs-course .network-agents { grid-column: 4; display: grid; justify-items: center; gap: .2rem; }
+#kcs-course .network-agents { grid-column: 4; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .2rem; }
 #kcs-course .network-agents svg { width: 30px; height: 30px; padding: 5px; margin-bottom: 0; }
 #kcs-course .network-agents .network-node { line-height: 1.25; }
 #kcs-course .practice-line { display: flex; flex-wrap: wrap; gap: .35rem 1.35rem; margin-top: .7rem; font-size: clamp(1.15rem, 2.5vw, 2.25rem); font-weight: 650; }
@@ -103,3 +103,46 @@ body:has(#kcs-course) { margin: 0; }
 #kcs-course .topic { margin: .9rem 0 0; font-weight: 650; }
 #kcs-course .topic + .intro { margin-top: .2rem; }
 #kcs-course:fullscreen { overflow: auto; }
+
+#kcs-course .lesson { margin-block-start: clamp(1.5rem, 5vh, 4rem); }
+#kcs-course .lesson h2 { font-size: clamp(1.4rem, 3vw, 2.4rem); line-height: 1.15; margin: 0 0 .6em; letter-spacing: -.025em; }
+#kcs-course .lesson section > :last-child { margin-bottom: 0; }
+#kcs-course .journey, #kcs-course .fragmented, #kcs-course .roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.75rem, 3vw, 2.4rem);
+}
+#kcs-course .journey section { border-inline-start: 4px solid var(--brand-red); padding-inline-start: 1rem; }
+#kcs-course .journey button, #kcs-course .fragmented button {
+  display: block; text-align: start; padding-inline-start: 0; color: var(--red-accessible);
+}
+#kcs-course .fragmented { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+#kcs-course .fragmented section:first-child { background: var(--soft-grey); padding: 1.25rem; }
+#kcs-course .fragmented li + li { margin-top: .8rem; }
+#kcs-course .benefits > section { background: var(--charcoal); color: var(--white); padding: 1.2rem; }
+#kcs-course .benefits .branches {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-block-start: 1rem;
+}
+#kcs-course .benefits button {
+  border-inline-start: 3px solid var(--brand-red); text-align: start; padding-inline: 1rem; font-size: 1.25rem;
+}
+#kcs-course .benefits button span { display: block; font-size: 1rem; font-weight: 400; color: var(--body); }
+#kcs-course .lesson table, #kcs-course dialog table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+#kcs-course .comparison :is(th, td) { padding: clamp(.65rem, 2vw, 1.1rem); text-align: start; vertical-align: top; }
+#kcs-course .comparison th { background: var(--charcoal); color: var(--white); }
+#kcs-course .comparison td { background: var(--soft-grey); border-block-end: 1px solid var(--structural-grey); }
+#kcs-course .comparison td:nth-child(2) { background: var(--soft-red); }
+#kcs-course .comparison button { margin-top: .65rem; color: var(--red-accessible); }
+#kcs-course .classification > p:first-child { color: var(--muted); font-weight: 650; }
+#kcs-course .classification button { border-color: var(--structural-grey); margin-block: .25rem; }
+#kcs-course .classification button[aria-pressed="true"] { background: var(--soft-red); border-color: var(--red-accessible); }
+#kcs-course .classification .feedback { background: var(--soft-grey); border-inline-start: 3px solid var(--brand-red); padding: 1rem; }
+#kcs-course .roles { align-items: start; }
+#kcs-course .role-centre { grid-column: 2; grid-row: 1; text-align: center; background: var(--red-dark); font-size: 1.25rem; font-weight: 650; padding: 1rem; }
+#kcs-course .roles section:not(.role-boundary) { grid-row: 1; border-inline-start: 3px solid #ff99a9; padding-inline-start: 1rem; }
+#kcs-course .roles .role-boundary { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  #kcs-course .journey, #kcs-course .fragmented, #kcs-course .roles,
+  #kcs-course .benefits .branches { grid-template-columns: 1fr; }
+  #kcs-course .role-centre, #kcs-course .roles section:not(.role-boundary) { grid-column: auto; grid-row: auto; }
+}

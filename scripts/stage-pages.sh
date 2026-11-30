@@ -11,9 +11,12 @@ files=(
   index.html
   css/course.css
   data/course.js
+  data/introduction.js
+  data/introduction-source.js
   js/app.js
   js/elements.js
   js/models/network.js
+  js/models/introduction.js
 )
 for file in "${files[@]}"; do
   install -Dm644 "$file" "$target/$file"

@@ -1,6 +1,7 @@
 import { scenes } from '../data/course.js';
 import { element, list } from './elements.js';
 import { renderNetwork } from './models/network.js';
+import { comparisonTable, renderIntroduction } from './models/introduction.js';
 
 const root = document.querySelector('#kcs-course');
 const get = id => root.querySelector('#' + id);
@@ -8,7 +9,7 @@ const presenter = new URLSearchParams(location.search).has('presenter');
 const panel = get('panel');
 const panelContent = get('panel-content');
 const storageKey = 'york-kcs-course-v1';
-const initialState = () => ({ scene: scenes[0].id, reveals: {}, bookmarks: [], mode: 'presentation' });
+const initialState = () => ({ scene: scenes[0].id, reveals: {}, activities: {}, bookmarks: [], mode: 'presentation' });
 let state = initialState();
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -32,13 +33,43 @@ function save() {
 }
 
 function sync() {
-  channel?.postMessage({ type: 'state', scene: scene.id, reveals: state.reveals });
+  channel?.postMessage({ type: 'state', scene: scene.id, reveals: state.reveals, activities: state.activities });
 }
 
 function step() {
   const value = state.reveals[scene.id];
   return Number.isInteger(value) ? Math.max(0, Math.min(value, scene.steps.length)) : 0;
 }
+
+const ui = {
+  get explore() { return state.mode === 'explore' && !presenter; },
+  get presenting() { return presenter; },
+  panel: showPanel,
+  activity: () => structuredClone(state.activities[scene.id] ?? {}),
+  update(activity, announcement, focusHeading = false) {
+    const index = [...get('visual').querySelectorAll('button')].indexOf(document.activeElement);
+    state.activities[scene.id] = activity;
+    render();
+    if (announcement) get('announcement').textContent = announcement;
+    const heading = get('visual').querySelector('h2');
+    const target = !focusHeading && get('visual').querySelectorAll('button')[index] || heading;
+    if (target && index >= 0) {
+      if (target === heading) target.tabIndex = -1;
+      target.focus();
+    }
+    save();
+    sync();
+  },
+  canDebrief: (activity, index) => Boolean(activity.projected?.[index] || ui.explore && activity.reviewed?.[index]),
+  revealDebrief(index) {
+    if (!presenter && !ui.explore) return;
+    const activity = ui.activity();
+    const key = presenter ? 'projected' : 'reviewed';
+    activity[key] ??= {};
+    activity[key][index] = true;
+    ui.update(activity, 'Debrief revealed', true);
+  },
+};
 
 function render() {
   const number = scenes.indexOf(scene) + 1;
@@ -49,13 +80,14 @@ function render() {
   get('topic').hidden = !scene.topic;
   get('intro').textContent = scene.intro ?? '';
   get('intro').hidden = !scene.intro;
-  get('visual').replaceChildren(renderNetwork(state.mode === 'explore' && !presenter ? scene.steps.length : step()));
+  const visibleStep = ui.explore ? scene.steps.length : step();
+  get('visual').replaceChildren(scene.component === 'network' ? renderNetwork(visibleStep) : renderIntroduction(scene, visibleStep, ui));
   get('position').textContent = `Scene ${scene.slide} of ${scenes.length}`;
   get('progress').max = scenes.length;
   get('progress').value = number;
   get('previous').hidden = number === 1;
   get('next').hidden = number === scenes.length;
-  get('reveal').hidden = state.mode === 'explore' && !presenter || step() === scene.steps.length;
+  get('reveal').hidden = ui.explore || step() === scene.steps.length;
   get('reveal').textContent = scene.steps[step()]?.control ?? '';
   get('bookmark').setAttribute('aria-pressed', String(state.bookmarks.includes(scene.id)));
   get('mode').textContent = state.mode === 'explore' ? 'Presentation' : 'Explore';
@@ -109,10 +141,25 @@ panel.addEventListener('close', () => {
 });
 
 function details() {
-  showPanel('Details', [
-    element('h3', scene.sourceTitle),
-    list(scene.details),
-  ]);
+  showPanel('Details', [element('h3', scene.sourceTitle.replace(/[?.!]$/, '')), ...sourceDetails()]);
+}
+
+function sourceDetails() {
+  if (scene.comparison) return [comparisonTable(scene.comparison)];
+  if (!scene.sourceSection) return [list(scene.details)];
+  const content = [];
+  let items = [];
+  for (const line of scene.sourceSection.split('\n')) {
+    if (line.startsWith('- ')) {
+      items.push(line.slice(2));
+      continue;
+    }
+    if (items.length) content.push(list(items));
+    items = [];
+    if (line) content.push(element('p', line.replaceAll('**', '')));
+  }
+  if (items.length) content.push(list(items));
+  return content;
 }
 
 function overview() {
@@ -151,11 +198,13 @@ function overview() {
   });
   reset.addEventListener('click', () => {
     delete state.reveals[scene.id];
+    delete state.activities[scene.id];
     panel.close();
     navigate(scene.id, { historyMethod: 'replaceState' });
   });
   restart.addEventListener('click', () => {
     state.reveals = {};
+    state.activities = {};
     panel.close();
     navigate(scenes[0].id);
   });
@@ -187,6 +236,7 @@ function renderPresenter() {
     element('h2', 'Facilitator notes'),
     element('p', `${scene.durationMinutes} min / ${scene.objective}`),
     list(scene.facilitator),
+    ...sourceDetails(),
     element('a', 'Return to presentation', { href: audience.href }),
   );
   get('visual').append(aside);
@@ -196,6 +246,7 @@ channel?.addEventListener('message', ({ data }) => {
   if (data.type === 'request' && !presenter) sync();
   if (data.type !== 'state' || !findScene(data.scene)) return;
   state.reveals = data.reveals;
+  state.activities = data.activities ?? {};
   navigate(data.scene, { historyMethod: 'replaceState', focus: false, broadcast: false });
 });
 

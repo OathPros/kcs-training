@@ -25,7 +25,8 @@ function node(kind, label, detail, shown) {
   return group;
 }
 
-export function renderNetwork(step) {
+export function renderNetwork(step, variant) {
+  const definition = variant === 'definition';
   const figure = element('figure', undefined, { class: 'network', 'aria-label': 'From one ticket to shared knowledge' });
   const flow = element('div', undefined, { class: 'network-flow' });
   const connectors = document.createElementNS(svgNamespace, 'svg');
@@ -41,19 +42,20 @@ export function renderNetwork(step) {
     ['M625 150H750Q780 150 790 188L805 235Q815 265 845 265H875', 3],
   ];
   for (const [d, stage] of edges) {
-    if (step < stage) continue;
+    if (step < stage || definition && (d.includes('112') || d.includes('188'))) continue;
     const edge = document.createElementNS(svgNamespace, 'path');
     edge.setAttribute('d', d);
     connectors.append(edge);
   }
   const agents = element('div', undefined, { class: 'network-agents' });
-  for (let i = 0; i < 3; i++) agents.append(node('agent', 'Agent', 'Reuses article', step >= 3));
+  if (definition) agents.append(node('ticket', 'Future ticket', 'Agent reuses and improves the article', step >= 3));
+  else for (let i = 0; i < 3; i++) agents.append(node('agent', 'Agent', 'Reuses article', step >= 3));
   flow.append(connectors,
     node(step ? 'resolved' : 'ticket', 'Requestor ticket', step ? 'Resolved' : 'Issue reported', true),
     node('agent', 'Service agent', step ? 'Confirms resolution' : 'Investigates the issue', true),
     node('article', 'Shared article', 'Ready for reuse', step >= 2), agents);
   figure.append(flow);
-  if (step >= 3) {
+  if (step >= 3 && !definition) {
     const practices = element('figcaption', undefined, { class: 'practice-line' });
     for (const label of ['Search', 'Reuse', 'Improve', 'Capture']) practices.append(element('span', label));
     figure.append(practices);

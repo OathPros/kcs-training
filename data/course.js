@@ -1,3 +1,5 @@
+import { introduction } from "./introduction.js";
+
 export const scenes = [{
   id: 'scene-01',
   slide: 1,
@@ -30,4 +32,4 @@ export const scenes = [{
     'Resolve the ticket first, then capture what the next agent can reuse. Point out how each person contributes to shared knowledge',
     'Set the expectation for the session. By the end, participants will practise searching, evaluating, reusing, improving and creating knowledge in ticket work',
   ],
-}];
+}, ...introduction];

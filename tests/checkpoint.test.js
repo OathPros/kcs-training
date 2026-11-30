@@ -113,5 +113,94 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
   assert.equal(await page.getByText('Reuses article', { exact: true }).count(), 3);
   await page.getByRole('button', { name: 'Presentation', exact: true }).click();
   await page.getByRole('button', { name: 'Resolve the ticket' }).waitFor();
+  if (scenes.length >= 8) {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.getByRole('button', { name: 'Next scene', exact: true }).click();
+    await page.getByRole('button', { name: 'Show Understand' }).click();
+    await page.getByRole('button', { name: 'Understand KCS', exact: true }).click();
+    assert.equal(await page.locator('#panel-content li').count(), 2);
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Show Practise' }).click();
+    await page.getByRole('button', { name: 'Show Apply' }).click();
+    let objectives = 0;
+    for (const group of scenes[1].groups) {
+      for (const [label] of group[1]) {
+        await page.getByRole('button', { name: label, exact: true }).click();
+        objectives += await page.locator('#panel-content li').count();
+        await page.keyboard.press('Escape');
+      }
+    }
+    assert.equal(objectives, 9);
+    await page.keyboard.press('ArrowRight');
+    await page.getByRole('button', { name: 'Show scattered sources' }).click();
+    await page.getByRole('button', { name: 'Documents', exact: true }).click();
+    await page.getByText(/An outdated document/).waitFor();
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Show repeated work' }).click();
+    assert.equal(await page.getByText(/Investigates independently/).count(), 3);
+
+    await page.goto(url + '#scene-04');
+    for (const label of ['Solve the ticket', 'Capture the discovery', 'Reuse and improve']) {
+      await page.getByRole('button', { name: label, exact: true }).click();
+    }
+    await page.getByText('Agent reuses and improves the article').waitFor();
+    await page.keyboard.press('ArrowRight');
+    await page.getByRole('button', { name: 'Not KCS', exact: true }).click();
+    assert.equal(await page.locator('.feedback').count(), 0);
+    await page.getByRole('button', { name: 'Explore', exact: true }).click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+    await page.getByText(/The tool supports KCS/).waitFor();
+    await page.getByRole('button', { name: 'Presentation', exact: true }).click();
+    assert.equal(await page.locator('.feedback').count(), 0);
+    const notes = await context.newPage();
+    await notes.goto(url + '?presenter=1#scene-05');
+    await notes.getByRole('button', { name: 'Reveal debrief' }).click();
+    await page.getByText(/The tool supports KCS/).waitFor();
+    await notes.close();
+    await page.getByRole('button', { name: 'Next statement' }).click();
+    await page.getByRole('heading', { name: 'Write an article for every ticket' }).waitFor();
+    await page.reload();
+    await page.getByRole('heading', { name: 'Write an article for every ticket' }).waitFor();
+    await page.getByRole('button', { name: 'Reset responses' }).click();
+    await page.getByRole('heading', { name: 'A new tool alone' }).waitFor();
+
+    await page.goto(url + '#scene-06');
+    for (const label of ['Show agents', 'Show requestors', 'Show organization']) {
+      await page.getByRole('button', { name: label, exact: true }).click();
+    }
+    let benefits = 0;
+    for (const [label] of scenes[5].stakeholders) {
+      await page.getByRole('button', { name: new RegExp('^' + label) }).click();
+      benefits += await page.locator('#panel-content li').count();
+      await page.keyboard.press('Escape');
+    }
+    assert.equal(benefits, 11);
+    await page.goto(url + '#scene-07');
+    for (const label of ['Show search and capture', 'Show ownership and maintenance', 'Show demand and outcomes']) {
+      await page.getByRole('button', { name: label, exact: true }).click();
+    }
+    await page.getByRole('button', { name: 'All comparisons' }).click();
+    assert.equal(await page.locator('#panel-content tbody tr').count(), 8);
+    await page.keyboard.press('Escape');
+
+    await page.keyboard.press('End');
+    await page.getByRole('heading', { name: scenes.at(-1).headline }).waitFor();
+    await page.getByRole('button', { name: 'Explore', exact: true }).click();
+    for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 768], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      for (const scene of scenes.slice(1, 8)) {
+        await page.goto(url + '#' + scene.id);
+        await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
+        if (width >= 1366) assert.equal(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight), false, scene.id + ' projector overflow');
+        if (process.env.KCS_SCREENSHOTS && [1366, 390].includes(width)) {
+          await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `${scene.id}-${width}.png`), fullPage: true });
+        }
+      }
+    }
+    await page.getByRole('heading', { name: 'Work within your permissions' }).waitFor();
+    await page.keyboard.press('Home');
+    await page.getByRole('heading', { name: scenes[0].headline }).waitFor();
+  }
   assert.deepEqual(errors, []);
 });

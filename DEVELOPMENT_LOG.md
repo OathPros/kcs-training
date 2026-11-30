@@ -6,3 +6,10 @@
 - Verified the 64-scene source map and 225-minute schedule. Both checkpoint tests passed in Cloud Chromium with only the staged Pages files under the repository subpath. Reviewed final-state captures at 1366 and 390 pixels and corrected a grid selector that caused intermediate-width overflow
 - Added Actions validation and an explicit Pages artifact allowlist. GitHub reports Pages is configured to use Actions. Check the workflow and live site after pushing
 - Next action: implement scenes 02–08 in curriculum order, starting with the six milestones and nine mapped objectives in scene 02
+
+## Module 1 checkpoint
+
+- Completed scenes 02–08, including nine mapped objectives, fragmented knowledge, the first shared article, presenter-controlled misconceptions, stakeholder outcomes, eight exact comparisons and the knowledge worker recap
+- Cloud Chromium verified both staged tests and reopened source details. Module 1 passed projector and narrow layout checks after correcting an oversized inner grid track in the network model
+- Initial GitHub validation stopped at browser installation on Ubuntu 26.04. Pinned validation to Ubuntu 24.04 in c4823f5
+- Next action: implement scene 09's selectable principles and the reusable Double Loop model for scenes 10–12, then complete scene 13 and verify Module 2

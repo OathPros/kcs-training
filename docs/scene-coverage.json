@@ -31,8 +31,10 @@
       "durationMinutes": 2,
       "objective": "Recognize the competencies the course develops.",
       "acceptance": "All nine source objectives are mapped to the six labels and reachable; no competency is omitted.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: All six milestones open the nine source objectives. Staged browser test passed at 1920×1080, 1440×900, 1366×768 and 390×844 with no horizontal overflow."
+      ],
       "issues": []
     },
     {
@@ -44,8 +46,10 @@
       "durationMinutes": 3,
       "objective": "Recognize duplicated effort and fragmented knowledge as operational problems.",
       "acceptance": "All source pain points are in detail; final canvas shows separate duplicated work without suggesting fabricated metrics.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Source hotspot opens and three agents independently investigate. Staged browser test passed at 1920×1080, 1440×900, 1366×768 and 390×844 with no horizontal overflow."
+      ],
       "issues": []
     },
     {
@@ -57,8 +61,10 @@
       "durationMinutes": 2,
       "objective": "Define KCS as knowledge work embedded in problem solving.",
       "acceptance": "Learners see creation and reuse as part of service delivery, not an isolated documentation phase.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Ticket, article and future reuse render in order. Staged browser test passed at 1920×1080, 1440×900, 1366×768 and 390×844 with no horizontal overflow."
+      ],
       "issues": []
     },
     {
@@ -70,8 +76,10 @@
       "durationMinutes": 2,
       "objective": "Recognize what KCS is not.",
       "acceptance": "No automatic answer reveal in presentation mode; reasons explain why and link to the source misconceptions.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Choice persists across refresh, projected answers remain hidden until presenter reveal, and Explore review and reset work. Staged browser test passed at 1920×1080, 1440×900, 1366×768 and 390×844 with no horizontal overflow."
+      ],
       "issues": []
     },
     {
@@ -83,8 +91,10 @@
       "durationMinutes": 2,
       "objective": "Connect KCS to outcomes for agents, requestors and the organization.",
       "acceptance": "Each stakeholder exposes all source benefits without numerical promises.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: All three stakeholder controls expose 11 source benefits. Staged browser test passed at 1920×1080, 1440×900, 1366×768 and 390×844 with no horizontal overflow."
+      ],
       "issues": []
     },
     {
@@ -96,8 +106,10 @@
       "durationMinutes": 1,
       "objective": "Contrast traditional support and KCS behaviours.",
       "acceptance": "All eight pairs are available verbatim; the contrast distinguishes anticipated documentation from demand-driven knowledge.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Review opens all eight rows. Staged browser test passed at 1920×1080, 1440×900, 1366×768 and 390×844 with no horizontal overflow."
+      ],
       "issues": []
     },
     {
@@ -109,8 +121,10 @@
       "durationMinutes": 1,
       "objective": "Accept responsibility as both consumer and contributor.",
       "acceptance": "Both roles and permission guardrail remain visible; original role expectations are accessible.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Both roles and permission guidance render; Home/End navigate. Staged browser test passed at 1920×1080, 1440×900, 1366×768 and 390×844 with no horizontal overflow."
+      ],
       "issues": []
     },
     {
