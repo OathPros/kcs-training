@@ -211,8 +211,10 @@
       "durationMinutes": 6,
       "objective": "Locate knowledge activities in the ticket lifecycle.",
       "acceptance": "All original stages present; no link requirement for irrelevant articles; re-search loop visible; model accessible by keyboard.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Five reveals, investigation loop and contextual stage details. Both staged tests passed; standard projector and mobile layout measurements passed."
+      ],
       "issues": []
     },
     {
@@ -224,8 +226,10 @@
       "durationMinutes": 8,
       "objective": "Locate knowledge features and return to a ticket independently.",
       "acceptance": "All demo steps in notes; no simulated screen presented as actual production; resume restores state.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Paused state survives blocked navigation and reload; Explore opens an article and returns to the ticket. Both staged tests passed; standard projector and mobile layout measurements passed."
+      ],
       "issues": []
     },
     {
@@ -237,8 +241,10 @@
       "durationMinutes": 3,
       "objective": "Gather sufficient issue context before search.",
       "acceptance": "The original example appears verbatim; annotations identify symptom, OS and trigger without asserting cause.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Exact source VPN example and context annotations. Both staged tests passed; standard projector and mobile layout measurements passed."
+      ],
       "issues": []
     },
     {
@@ -250,8 +256,10 @@
       "durationMinutes": 3,
       "objective": "Separate individual ticket history from reusable knowledge.",
       "acceptance": "Personal identifiers never migrate into article; both records retain their distinct purposes and all seven comparison rows accessible.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: All six classifications, Explore review, seven source comparison rows and no identity in the article. Both staged tests passed; standard projector and mobile layout measurements passed."
+      ],
       "issues": []
     },
     {

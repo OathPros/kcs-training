@@ -3,6 +3,7 @@ import { element, list } from './elements.js';
 import { renderNetwork } from './models/network.js';
 import { comparisonTable, renderIntroduction } from './models/introduction.js';
 import { renderMethodology } from "./models/methodology.js";
+import { renderTicketScene, workflowDiagram } from "./models/tickets.js";
 
 const root = document.querySelector('#kcs-course');
 const get = id => root.querySelector('#' + id);
@@ -72,6 +73,10 @@ const ui = {
   },
 };
 
+function paused() {
+  return scene.liveDemo && ui.activity().paused;
+}
+
 function render() {
   const number = scenes.indexOf(scene) + 1;
   get('canvas').classList.toggle('dark', scene.dark === true);
@@ -82,12 +87,13 @@ function render() {
   get('intro').textContent = scene.intro ?? '';
   get('intro').hidden = !scene.intro;
   const visibleStep = ui.explore ? scene.steps.length : step();
-  get('visual').replaceChildren(scene.component === 'network' ? renderNetwork(visibleStep) : scene.module === 1 ? renderIntroduction(scene, visibleStep, ui) : renderMethodology(scene, visibleStep, ui));
+  get('visual').replaceChildren(scene.component === 'network' ? renderNetwork(visibleStep) : scene.module === 1 ? renderIntroduction(scene, visibleStep, ui) : scene.module === 2 ? renderMethodology(scene, visibleStep, ui) : renderTicketScene(scene, visibleStep, ui));
   get('position').textContent = `Scene ${scene.slide} of ${scenes.length}`;
   get('progress').max = scenes.length;
   get('progress').value = number;
-  get('previous').hidden = number === 1;
-  get('next').hidden = number === scenes.length;
+  get('previous').hidden = number === 1 || paused();
+  get('next').hidden = number === scenes.length || paused();
+  get('overview').disabled = Boolean(paused());
   get('reveal').hidden = ui.explore || step() === scene.steps.length;
   get('reveal').textContent = scene.steps[step()]?.control ?? '';
   get('bookmark').setAttribute('aria-pressed', String(state.bookmarks.includes(scene.id)));
@@ -106,6 +112,7 @@ function navigate(id, { historyMethod = 'pushState', focus = true, broadcast = t
 }
 
 function move(delta) {
+  if (paused()) return;
   const index = scenes.indexOf(scene) + delta;
   if (scenes[index]) navigate(scenes[index].id);
 }
@@ -146,7 +153,12 @@ function details() {
 }
 
 function sourceDetails() {
-  if (scene.comparison) return [comparisonTable(scene.comparison)];
+  if (scene.comparison) return [comparisonTable(scene.comparison), ...sourceDetailsText()];
+  return sourceDetailsText();
+}
+
+function sourceDetailsText() {
+  if (scene.liveDemo && !presenter) return [list(scene.observations)];
   if (!scene.sourceSection) return [list(scene.details)];
   const content = [];
   let items = [];
@@ -158,7 +170,7 @@ function sourceDetails() {
     }
     if (items.length) content.push(list(items));
     items = [];
-    if (line) content.push(element('p', line.replaceAll('**', '')));
+    if (line && !line.startsWith('|')) content.push(element('p', line.replaceAll('**', '')));
   }
   if (items.length) content.push(list(items));
   return content;
@@ -211,7 +223,19 @@ function overview() {
     navigate(scenes[0].id);
   });
   update();
-  showPanel('Course overview', [element('label', 'Search scenes', { for: input.id }), input, bookmarked, results, empty, note, reset, restart]);
+  const tools = [element('label', 'Search scenes', { for: input.id }), input, bookmarked, results, empty, note, reset, restart];
+  if (findScene('scene-14')) {
+    const reference = element('button', 'Ticket workflow reference');
+    reference.addEventListener('click', () => {
+      get('panel-title').textContent = 'Ticket workflow';
+      const description = element('p', 'Select a stage to read its purpose', { role: 'status' });
+      const diagram = workflowDiagram(5, (label, text) => { description.textContent = label + ' / ' + text; });
+      panelContent.replaceChildren(diagram, description);
+      diagram.querySelector('button').focus();
+    });
+    tools.push(reference);
+  }
+  showPanel('Course overview', tools);
 }
 
 function notes() {
@@ -286,7 +310,7 @@ get('bookmark').addEventListener('click', () => {
 
 window.addEventListener('hashchange', () => navigate(location.hash.slice(1), { historyMethod: 'replaceState' }));
 document.addEventListener('keydown', event => {
-  if (panel.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+  if (panel.open || paused() && ['Home', 'End', 'm'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
       event.target instanceof HTMLElement && event.target.closest('input, select, textarea, [contenteditable]')) return;
   if (event.key === ' ' && event.target instanceof HTMLElement && event.target.closest('button, a, summary')) return;
   const commands = {

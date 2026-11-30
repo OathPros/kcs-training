@@ -225,5 +225,55 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
       }
     }
   }
+  if (scenes.some(scene => scene.id === 'scene-17')) {
+    await page.getByRole('button', { name: 'Presentation', exact: true }).click();
+    await page.goto(url + '#scene-14');
+    for (const label of ['Show intake', 'Show search', 'Show both branches', 'Show confirmation', 'Show link and close']) {
+      await page.getByRole('button', { name: label, exact: true }).click();
+    }
+    await page.getByRole('button', { name: 'Investigate and re-search' }).click();
+    await page.locator('#panel-content').getByText(/go back to Search/).waitFor();
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Next scene' }).click();
+    await page.getByRole('button', { name: 'Pause for live demonstration' }).click();
+    assert.equal(await page.getByRole('button', { name: 'Next scene' }).count(), 0);
+    await page.keyboard.press('ArrowRight');
+    await page.reload();
+    assert.equal(new URL(page.url()).hash, '#scene-15');
+    await page.getByRole('button', { name: 'Resume course' }).click();
+    await page.getByRole('button', { name: 'Explore', exact: true }).click();
+    await page.getByRole('button', { name: 'Find knowledge' }).click();
+    await page.getByRole('button', { name: 'VPN disconnects after network password change' }).click();
+    await page.getByText('Not validated / Internal').waitFor();
+    await page.getByRole('button', { name: 'Return to ticket' }).click();
+    assert.equal(await page.getByText('Not validated / Internal').count(), 0);
+    await page.goto(url + '#scene-16');
+    await page.getByText('VPN disconnects immediately after connecting on Windows 11 following a password change.', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Environment', exact: true }).click();
+    await page.locator('#panel-content').getByText('Windows 11', { exact: true }).waitFor();
+    await page.keyboard.press('Escape');
+    await page.goto(url + '#scene-17');
+    for (const label of ['Symptoms', 'Environment', 'Resolution', 'Identity', 'Timestamp', 'Communications']) {
+      await page.getByRole('combobox', { name: label, exact: true }).selectOption('0');
+    }
+    await page.getByRole('button', { name: 'Check classifications' }).click();
+    assert.equal(await page.locator('.extract-list p').count(), 12);
+    assert.equal(await page.locator('.workspace-panes section').last().getByText('Taylor Example').count(), 0);
+    await page.getByRole('button', { name: 'Details' }).click();
+    assert.equal(await page.locator('#panel-content tbody tr').count(), 7);
+    await page.keyboard.press('Escape');
+    for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 768], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      for (const scene of scenes.slice(13, 17)) {
+        await page.goto(url + '#' + scene.id);
+        await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
+        if (width >= 1366) assert.equal(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight), false, scene.id + ' projector overflow');
+        if (process.env.KCS_SCREENSHOTS && [1366, 390].includes(width)) {
+          await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `${scene.id}-${width}.png`), fullPage: true });
+        }
+      }
+    }
+  }
   assert.deepEqual(errors, []);
 });

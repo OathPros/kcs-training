@@ -20,3 +20,10 @@
 - Both Cloud tests passed against the Pages artifact. Tested all Module 2 selections and standard viewport sizes. Corrected projector overflow on scene 10 and reviewed the resulting layout
 - GitHub Actions run 46424050704 verified and deployed Module 1. The live site served the Module 1 scene registry under /kcs-training/
 - Next action: build the recurring ticket workflow in scene 14, live Halo handoff in scene 15 and issue-context comparison and classification in scenes 16–17
+
+## Module 3 checkpoint
+
+- Completed scenes 14–17, including the persistent ticket workflow, first live demonstration pause and resume, generic workspace orientation, requestor context and classification
+- Both staged Cloud tests passed. Verified scene 15 pause recovery after refresh, article navigation in Explore, scene 17 classifications and source table, and standard viewport sizes. Fixed layout overflow at 1366×768 in scene 17
+- GitHub Actions run 46424497007 verified and deployed Module 2
+- Next action: extend the generic workspace with deterministic article search and filtering for scenes 18–21, then add applicability, confirmation, linking and the fixture A exercise in scenes 22–24

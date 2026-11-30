@@ -200,3 +200,41 @@ body:has(#kcs-course) { margin: 0; }
 @media (max-width: 480px) {
   #kcs-course .behaviours .lesson-index { grid-template-columns: 1fr; }
 }
+
+#kcs-course .ticket-flow {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem .75rem;
+  margin-block: .75rem;
+}
+#kcs-course .ticket-flow button { border-inline-start: 3px solid var(--brand-red); background: var(--soft-grey); text-align: start; }
+#kcs-course .ticket-flow .relevant, #kcs-course .ticket-flow .confirm { grid-column: 1 / -1; }
+#kcs-course .ticket-flow .existing, #kcs-course .ticket-flow .gap { background: var(--soft-red); }
+#kcs-course .ticket-flow .return-path { grid-column: 1 / -1; margin: .15rem 0; color: var(--muted); }
+#kcs-course button:disabled { opacity: .6; cursor: default; }
+#kcs-course .workspace-panes { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+#kcs-course .workspace-panes > section { flex: 1 1 190px; padding: .75rem; background: var(--soft-grey); min-width: 0; }
+#kcs-course .workspace-panes h3 { margin: 0; }
+#kcs-course .workspace-panes p { margin: .35rem 0; }
+#kcs-course .workspace-panes button, #kcs-course .issue-context button { color: var(--red-accessible); }
+#kcs-course .workspace-panes button { display: block; text-align: start; }
+#kcs-course .demo-brief li { margin-block: .45rem; }
+#kcs-course .issue-context blockquote { margin-inline: 0; padding: .8rem 1.1rem; background: var(--soft-grey); font-size: clamp(1.25rem, 3vw, 2rem); }
+#kcs-course .issue-context blockquote:nth-child(2) { border-inline-start: 3px solid var(--brand-red); }
+#kcs-course .extract-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem .75rem; margin-top: .75rem; }
+#kcs-course .extract-list label { font-weight: 650; }
+#kcs-course .extract-list p { margin: 0; }
+#kcs-course .extract-list select { max-width: 100%; min-height: 44px; font: inherit; }
+#kcs-course .tickets { margin-block-start: clamp(1rem, 2.5vh, 2rem); }
+@media (max-width: 740px) {
+  #kcs-course .extract-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  #kcs-course .extract-list { grid-template-columns: 1fr; }
+}
+#kcs-course .extract .workspace-panes h2 { font-size: clamp(1.2rem, 2vw, 1.8rem); margin-bottom: .25rem; }
+#kcs-course .extract-list > div { line-height: 1.25; }
+#kcs-course .extract-list p { margin: .12rem 0; }
+#kcs-course .extract-list > div > p:last-child { font-weight: 650; color: var(--red-accessible); }
+@media (min-width: 1050px) {
+  #kcs-course .extract-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #kcs-course .extract-list > div { display: grid; grid-template-rows: auto 1fr auto auto; align-items: start; }
+}
