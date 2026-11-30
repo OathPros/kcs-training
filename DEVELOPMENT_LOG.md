@@ -41,3 +41,10 @@
 - Both staged tests passed. Verified the four gate combinations, revision preview and persistence, permission restrictions, feedback, debrief and reset
 - GitHub Actions run 46425500868 verified and deployed Module 4
 - Next action: implement the reusable creation decision, capture timeline and article anatomy in scenes 30–35, then extend the model and editor through scene 45
+
+## Module 6 article anatomy checkpoint
+
+- Completed scenes 30–35 with creation gates, eight decisions, live capture timeline, requestor and responder language, standalone article and six-field anatomy model
+- Both staged Cloud tests passed, including the eight decision situations, all six anatomy fields and desktop and mobile overflow checks
+- GitHub run 46425820403 found an opening-scene vertical overflow on the CI browser at 1366×768. Added a compact projection layout for short desktop viewports and will verify it on the next Actions run
+- Next action: implement article field practice, structure comparisons and fixture C's search, draft, verification, save and link flow in scenes 36–45

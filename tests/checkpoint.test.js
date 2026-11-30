@@ -418,5 +418,53 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
       }
     }
   }
+  if (scenes.some(scene => scene.id === 'scene-35')) {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(url + '#scene-30');
+    const gate = text => page.locator('fieldset').filter({ hasText: text });
+    await gate('Reusable discovery').getByRole('button', { name: 'No', exact: true }).click();
+    await page.getByText(/without forcing an article/).waitFor();
+    await gate('Reusable discovery').getByRole('button', { name: 'Yes', exact: true }).click();
+    await gate('Already covered').getByRole('button', { name: 'No', exact: true }).click();
+    await gate('Can existing knowledge be improved').getByRole('button', { name: 'Yes', exact: true }).click();
+    await page.getByText(/flag the verified gap/).waitFor();
+    await gate('Can existing knowledge be improved').getByRole('button', { name: 'No', exact: true }).click();
+    await page.getByText(/when investigation confirms a reusable gap/).waitFor();
+    await page.goto(url + '#scene-31');
+    for (let i = 0; i < 8; i++) {
+      await page.getByText(`Situation ${i + 1} of 8`, { exact: true }).waitFor();
+      await page.getByRole('button', { name: 'Reuse', exact: true }).click();
+      await page.getByRole('button', { name: 'Check decision' }).click();
+      await page.locator('.feedback').waitFor();
+      if (i < 7) await page.getByRole('button', { name: 'Next situation' }).click();
+    }
+    await page.goto(url + '#scene-32');
+    await page.getByRole('heading', { name: 'Confirmed outcome' }).waitFor();
+    await page.goto(url + '#scene-33');
+    for (const label of ['email', 'screen', 'report', 'vpn']) {
+      await page.locator('#visual').getByRole('button', { name: 'Show ' + label + ' example', exact: true }).click();
+      await page.getByRole('button', { name: 'Show issue field' }).click();
+      await page.locator('#visual').getByText(/Keep the requestor’s words/).waitFor();
+    }
+    await page.goto(url + '#scene-34');
+    await page.getByRole('article', { name: 'Knowledge article' }).waitFor();
+    await page.getByText(/exact approved credential-removal procedure/).waitFor();
+    await page.goto(url + '#scene-35');
+    for (const label of ['Title', 'Issue', 'Environment', 'Resolution', 'Cause', 'Attributes']) {
+      await page.getByRole('navigation', { name: 'Article fields' }).getByRole('button', { name: label, exact: true }).click();
+      assert.equal(await page.locator(`.learning-article section[data-field="${label}"]`).count(), 1);
+    }
+    for (const [width, height] of [[1366, 768], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      for (const scene of scenes.slice(29, 35)) {
+        await page.goto(url + '#' + scene.id);
+        await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
+        if (process.env.KCS_SCREENSHOTS) {
+          await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `${scene.id}-${width}.png`), fullPage: true });
+        }
+      }
+    }
+  }
   assert.deepEqual(errors, []);
 });

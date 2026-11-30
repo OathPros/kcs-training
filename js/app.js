@@ -6,6 +6,7 @@ import { renderMethodology } from "./models/methodology.js";
 import { renderTicketScene, workflowDiagram } from "./models/tickets.js";
 import { renderReuse } from "./models/reuse.js";
 import { renderImprove } from "./models/improve.js";
+import { renderCreate } from "./models/create.js";
 
 const root = document.querySelector('#kcs-course');
 const get = id => root.querySelector('#' + id);
@@ -83,6 +84,8 @@ function paused() {
   return scene.liveDemo && ui.activity().paused;
 }
 
+const moduleRenderers = [null, renderIntroduction, renderMethodology, renderTicketScene, renderReuse, renderImprove, renderCreate];
+
 function render() {
   const number = scenes.indexOf(scene) + 1;
   get('canvas').classList.toggle('dark', scene.dark === true);
@@ -93,7 +96,7 @@ function render() {
   get('intro').textContent = scene.intro ?? '';
   get('intro').hidden = !scene.intro;
   const visibleStep = ui.explore ? scene.steps.length : step();
-  get('visual').replaceChildren(scene.component === 'network' ? renderNetwork(visibleStep) : scene.module === 1 ? renderIntroduction(scene, visibleStep, ui) : scene.module === 2 ? renderMethodology(scene, visibleStep, ui) : scene.module === 3 ? renderTicketScene(scene, visibleStep, ui) : scene.module === 4 ? renderReuse(scene, visibleStep, ui) : renderImprove(scene, visibleStep, ui));
+  get('visual').replaceChildren(scene.component === 'network' ? renderNetwork(visibleStep) : moduleRenderers[scene.module](scene, visibleStep, ui));
   get('position').textContent = `Scene ${scene.slide} of ${scenes.length}`;
   get('progress').max = scenes.length;
   get('progress').value = number;
@@ -160,6 +163,9 @@ function details() {
 }
 
 function sourceDetails() {
+  if (scene.component === 'creation-practice' && !presenter) {
+    return [list(scene.comparison.slice(1).map(([situation]) => situation)), ...sourceDetailsText()];
+  }
   if (scene.comparison) return [comparisonTable(scene.comparison), ...sourceDetailsText()];
   return sourceDetailsText();
 }

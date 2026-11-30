@@ -451,8 +451,10 @@
       "durationMinutes": 3,
       "objective": "Recognize when a new article adds reusable value.",
       "acceptance": "Every source create/do-not-create criterion mapped to a branch or detail; no unconditional creation.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Creation and improvement gate outcomes. Both staged browser tests passed and checked horizontal layout at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -464,8 +466,10 @@
       "durationMinutes": 3,
       "objective": "Choose reuse, improve, create or flag across realistic variations.",
       "acceptance": "All eight exact situations and answers preserved; distinct resolution is not automatically a new article.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Eight situations, choices and Explore review. Both staged browser tests passed and checked horizontal layout at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -477,8 +481,10 @@
       "durationMinutes": 3,
       "objective": "Capture facts and discoveries during work rather than afterward.",
       "acceptance": "Information enters appropriate article fields at the moment it is learned; no invented cause or resolution before verification.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Ticket timeline reaches confirmed outcome. Both staged browser tests passed and checked horizontal layout at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -490,8 +496,10 @@
       "durationMinutes": 3,
       "objective": "Distinguish requestor language from technical responder understanding.",
       "acceptance": "All four original pairs available; technical causes labeled as verified only when evidence exists.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Four perspective pairs connect to Issue. Both staged browser tests passed and checked horizontal layout at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -503,8 +511,10 @@
       "durationMinutes": 2,
       "objective": "Define an independently reusable KCS article.",
       "acceptance": "Final document has sufficient context to stand independently; source detail covers all eight points.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Standalone article and required procedure caveat. Both staged browser tests passed and checked horizontal layout at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -516,8 +526,10 @@
       "durationMinutes": 4,
       "objective": "Understand generic article fields and their purposes.",
       "acceptance": "Six fields interactive, accessible, and mapped to correct source purpose; no claim that generic fields are exact production fields.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Six anatomy fields select the corresponding content. Both staged browser tests passed and checked horizontal layout at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
