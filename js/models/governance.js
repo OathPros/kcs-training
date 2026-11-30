@@ -25,7 +25,7 @@ export function renderGovernance(scene, step, ui) {
     const rows = scene.comparison.slice(1);
     const id = state.selection;
     if (step) view.append(controls(rows.slice(0, step).map(([label]) => label.replaceAll('**', '')), 'selection', id));
-    if (id !== undefined) view.append(element('p', rows[id][1].replaceAll('**', '')), element('p', scene.effects[id]));
+    if (id !== undefined && id < step) view.append(element('p', rows[id][1].replaceAll('**', '')), element('p', scene.effects[id]));
     if (step >= 5) view.append(element('p', 'Illustrative path / Work in progress → Not validated → Validated. Evidence and permissions determine the starting point and any changes'));
     if (step) {
       view.append(element('h2', 'Intended audience'), controls(['Internal', 'Partner', 'External'], 'audience', state.audience ?? 0),

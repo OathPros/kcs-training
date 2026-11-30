@@ -82,7 +82,7 @@ export function renderCreate(scene, step, ui) {
     if (events.length) panes.append(timeline, draft);
     view.append(panes);
   } else if (scene.component === 'requestor-comparison') {
-    const selected = state.selection ?? step - 1;
+    const selected = Math.min(state.selection ?? step - 1, step - 1);
     if (selected >= 0) {
       const pair = scene.comparison[selected + 1];
       const panes = element('div', undefined, { class: 'workspace-panes' });

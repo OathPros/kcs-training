@@ -86,7 +86,7 @@ export function searchWorkspace(ui, fixture, options = {}) {
     for (const label of sample) examples.append(action(label, () => recordSearch(label, active)));
     search.append(examples);
   }
-  search.append(action('Reset search', () => ui.update({}, 'Search reset')));
+  search.append(action('Reset search', () => ui.update({ ...state, query: initialQuery, filter: '', selected: undefined }, 'Search reset')));
   const results = searchArticles(articleList, query.value, active);
   if (!results.length) search.append(element('p', 'No results. Try a shorter phrase or use the requestor’s wording', { role: 'status' }));
   else {

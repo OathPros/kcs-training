@@ -29,7 +29,6 @@ body:has(#kcs-course) { margin: 0; }
 }
 
 #kcs-course *, #kcs-course *::before, #kcs-course *::after { box-sizing: border-box; }
-#kcs-course [hidden] { display: none; }
 #kcs-course .shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; min-width: 0; }
 #kcs-course .toolbar, #kcs-course nav, #kcs-course .actions, #kcs-course .progress {
   display: flex; align-items: center; gap: .35rem 1rem; flex-wrap: wrap;
@@ -339,3 +338,11 @@ body:has(#kcs-course) { margin: 0; }
   #kcs-course dialog[open].print-resource { position: static; width: 100%; max-width: none; max-height: none; margin: 0; padding: 0; overflow: visible; }
   #kcs-course dialog[open].print-resource::backdrop { background: none; }
 }
+
+#kcs-course .workspace-panes button.primary { color: var(--white); }
+#kcs-course [hidden] { display: none; }
+#kcs-course .network-light .network-flow { min-height: 235px; }
+#kcs-course .network-light .network-node { background: var(--white); }
+#kcs-course .network-light .network-node span { color: var(--body); }
+#kcs-course .network-light .network-node svg { color: var(--red-accessible); border-color: var(--red-accessible); }
+#kcs-course .network-light .network-connectors path { stroke: var(--red-accessible); }

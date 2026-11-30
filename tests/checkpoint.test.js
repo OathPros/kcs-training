@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { extname, join } from 'node:path';
+import { extname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { chromium } from 'playwright';
 import { scenes } from '../data/course.js';
@@ -27,6 +27,11 @@ test('Curriculum, storyboard and coverage map all scenes and preserve the schedu
   assert.equal(ledger.instructionMinutes + ledger.breakMinutes, ledger.totalMinutes);
   assert.equal(ledger.totalMinutes, 225);
   assert.match(storyboard, /Pause at Scene 45 after debrief/);
+  if (scenes.length === 64) {
+    assert.deepEqual(scenes.map(scene => scene.slide), ids);
+    assert.deepEqual(scenes.map(scene => scene.durationMinutes), ledger.scenes.map(scene => scene.durationMinutes));
+    assert.deepEqual(scenes.filter(scene => scene.liveDemo).map(scene => scene.slide), [15, 20, 23, 28, 44, 51, 52, 53, 54]);
+  }
   for (const scene of scenes) {
     const section = curriculum.split(/^## Slide \d+ — .+$/m)[scene.slide];
     if (scene.slide === 1) assert.deepEqual(scene.details, section.trim().split('\n').map(line => line.slice(2)));
@@ -65,6 +70,8 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
   await page.getByRole('heading', { name: scenes[0].headline }).waitFor();
   assert.equal(new URL(page.url()).hash, '#scene-01');
   assert.equal(await page.getByRole('button', { name: 'Next scene' }).count(), scenes.length > 1 ? 1 : 0);
+  assert.equal(await page.getByText('Ready for reuse', { exact: true }).isVisible(), false);
+  assert.equal(await page.getByText('Reuses article', { exact: true }).first().isVisible(), false);
   await page.keyboard.press('Space');
   await page.getByText('Confirms resolution', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Capture the article' }).click();
@@ -645,8 +652,28 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     assert.equal(await page.getByRole('button', { name: 'Record a knowledge gap' }).count(), 0);
     await knowledgeSearch('shared draft preview');
     await page.getByRole('button', { name: 'Record a knowledge gap' }).click();
+    await page.getByRole('button', { name: 'Save work-in-progress findings' }).click();
+    await page.getByRole('button', { name: 'Review investigation findings' }).click();
+    assert.equal(await page.getByRole('button', { name: 'Open article editor' }).count(), 0);
+    await knowledgeSearch('Example Forms verified edit entitlement Preview unavailable');
     await page.getByRole('button', { name: 'Open article editor' }).click();
-    await page.getByRole('textbox', { name: 'Resolution', exact: true }).waitFor();
+    const draftArticle = async (title, issue, environment, resolution) => {
+      const fields = { Title: title, Issue: issue, Environment: environment, Resolution: resolution, 'Search terms': issue };
+      for (const [label, text] of Object.entries(fields)) {
+        await page.getByRole('textbox', { name: label, exact: true }).fill(text);
+      }
+      for (const [label, value] of [['Confidence', 'Not validated'], ['Audience', 'Internal'], ['Classification', 'Application support']]) {
+        await page.getByRole('combobox', { name: label, exact: true }).selectOption(value);
+      }
+      await page.getByRole('button', { name: 'Preview article' }).click();
+      await page.getByRole('button', { name: 'Save article' }).click();
+      await page.getByRole('button', { name: 'Link saved article' }).click();
+    };
+    await draftArticle('Example Forms Submit unavailable in Preview', 'Submit is unavailable in Preview mode',
+      'Example Forms shared draft with authorized edit access',
+      'On the training draft, switch to Edit, verify Submit and confirm the sample submission');
+    await page.getByRole('button', { name: 'Close ticket', exact: true }).click();
+    await page.getByText('Ticket completed in the training workspace', { exact: true }).waitFor();
 
     await page.goto(url + '#scene-54');
     assert.equal(await page.getByRole('button', { name: 'Close as assigned owner' }).count(), 0);
@@ -690,13 +717,28 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     await page.getByRole('button', { name: 'B / Improve or flag' }).click();
     await page.getByRole('button', { name: 'Save feedback' }).waitFor();
     assert.equal(await page.getByRole('button', { name: 'Save revision' }).count(), 0);
+    await knowledgeSearch('View-only calendar');
+    await page.getByRole('button', { name: /shared calendar cannot be edited/ }).click();
+    await page.getByRole('textbox', { name: 'Actionable feedback' }).fill('Add the verified “View-only calendar” message as an exact alias');
+    await page.getByRole('textbox', { name: 'Applicability and decision rationale' }).fill('Same read-only sharing condition. Submit feedback because my training role cannot edit');
+    await page.getByRole('button', { name: 'Save feedback' }).click();
+    await page.getByRole('button', { name: 'Confirm simulated outcome' }).click();
+    await page.getByRole('button', { name: 'Link resolution article' }).click();
+    await page.getByRole('button', { name: 'Submit assessment case' }).click();
+    await page.getByText('2 of 3 cases submitted').waitFor();
     await page.getByRole('button', { name: 'C / Identify a gap and create' }).click();
     await knowledgeSearch('export archive');
     assert.equal(await page.getByRole('button', { name: 'Record a knowledge gap' }).count(), 0);
     await knowledgeSearch('read-only active copy');
-    await page.getByRole('button', { name: 'Record a knowledge gap' }).waitFor();
+    await page.getByRole('button', { name: 'Record a knowledge gap' }).click();
+    await page.getByRole('button', { name: 'Open article editor' }).click();
+    await page.getByRole('textbox', { name: 'Why existing knowledge does not apply' }).fill('The existing articles explain export format and opening archives. Neither covers export when the current workspace is archived');
+    await draftArticle('Example Archive export from an archived workspace', 'Export is unavailable in an archived workspace',
+      'Read-only archived workspace. User can export from an authorized active copy',
+      'Use an authorized active copy, verify the export and leave the archived record unchanged');
+    await page.getByRole('button', { name: 'Submit article' }).click();
     await page.reload();
-    await page.getByText('1 of 3 cases submitted').waitFor();
+    await page.getByText('3 of 3 cases submitted').waitFor();
     assert.equal(await page.getByRole('heading', { name: 'Case review' }).count(), 0);
     const assessmentPresenter = await context.newPage();
     await assessmentPresenter.goto(url + '?presenter=1#scene-57');
@@ -788,6 +830,43 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
         }
       }
     }
+  }
+  if (scenes.length === 64) {
+    await page.getByRole('button', { name: 'Presentation', exact: true }).click();
+    const widths = [[1920, 1080], [1440, 900], [1366, 768], [390, 844]];
+    for (const [width, height] of widths) {
+      await page.setViewportSize({ width, height });
+      for (const scene of scenes) {
+        await page.goto(url + '#' + scene.id);
+        await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
+        const fits = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+        assert.equal(fits, true, scene.id + ' overflow at width ' + width);
+        if (process.env.KCS_SCREENSHOTS && width === 1366) {
+          for (let i = 0; i < scene.steps.length && await page.locator('#reveal').isVisible(); i++) {
+            await page.locator('#reveal').click();
+          }
+          await page.locator(':focus').evaluateAll(nodes => nodes.forEach(node => node.blur()));
+          await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `${scene.id}-projection.png`), fullPage: true });
+        }
+      }
+    }
+    await page.setViewportSize({ width: 1366, height: 768 });
+    for (const slide of [1, 5, 10, 15, 19, 24, 26, 35, 45, 49, 57, 62, 63, 64]) {
+      await page.goto(url + '#scene-' + String(slide).padStart(2, '0'));
+      if (!await page.evaluate(() => Boolean(window.axe))) {
+        await page.addScriptTag({ path: resolve('node_modules/axe-core/axe.min.js') });
+      }
+      const violations = await page.evaluate(async () => {
+        const report = await window.axe.run(document.querySelector('#kcs-course'), {
+          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+        });
+        return report.violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)]);
+      });
+      assert.deepEqual(violations, [], 'Accessibility rules on scene ' + slide);
+    }
+    await page.addStyleTag({ content: '#kcs-course * { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; }' });
+    await page.goto(url + '#scene-01');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   }
   assert.deepEqual(errors, []);
 });

@@ -17,7 +17,19 @@ export function articleEditor(ui, fixture = formsFixture, demo = false, options 
     editor.append(action('Record a knowledge gap', () => update({ gap: true }, 'Knowledge gap recorded')));
   }
   if (state.gap) {
-    editor.append(element('p', fixture.findings), action('Open article editor', () => update({ editing: true }, 'Editor opened')));
+    if (options.close && !state.investigated) {
+      editor.append(action(state.workInProgress ? 'Work in progress saved' : 'Save work-in-progress findings',
+        () => update({ workInProgress: true }, 'Issue and environment saved for internal review'),
+        state.workInProgress ? { disabled: '' } : {}));
+      editor.append(action('Review investigation findings', () => update({
+        investigated: true, searchCountAtInvestigation: (state.attempts ?? []).length,
+      }, 'Investigation findings available')));
+    }
+    if (!options.close || state.investigated) editor.append(element('p', fixture.findings));
+    const researched = !options.close || state.investigated &&
+      (state.attempts ?? []).slice(state.searchCountAtInvestigation).some(term => term.trim());
+    if (researched) editor.append(action('Open article editor', () => update({ editing: true }, 'Editor opened')));
+    else if (state.investigated) editor.append(element('p', 'Search again with the verified findings before creating an article'));
   }
   if (state.editing) {
     const fields = [
@@ -57,6 +69,12 @@ export function articleEditor(ui, fixture = formsFixture, demo = false, options 
       ui.keep({ ...current, draft: { ...current.draft, tags: tags.value }, preview: false, submitted: false });
     });
     form.append(element('label', 'Search terms', { for: tags.id }), tags);
+    if (options.assessment) {
+      const rationale = element('textarea', undefined, { id: 'editor-rationale', rows: 2 });
+      rationale.value = state.reason ?? '';
+      rationale.addEventListener('input', () => ui.keep({ ...ui.activity(), reason: rationale.value, submitted: false }));
+      form.append(element('label', 'Why existing knowledge does not apply', { for: rationale.id }), rationale);
+    }
     const checklist = element('details');
     checklist.append(element('summary', 'Article quality checklist'), list(qualityChecks));
     form.append(checklist);
@@ -96,7 +114,13 @@ export function articleEditor(ui, fixture = formsFixture, demo = false, options 
   }
   if (state.notice) editor.append(element('p', state.notice, { role: 'status' }));
   if (state.linked && !demo) {
-    editor.append(action('Submit article', () => update({ submitted: true, notice: 'The article is ready for review' }, 'Exercise submitted')));
+    editor.append(action('Submit article', () => {
+      if (options.assessment && !ui.activity().reason?.trim()) {
+        update({ notice: 'Record why existing knowledge does not apply before submitting' }, 'Rationale required');
+        return;
+      }
+      update({ submitted: true, notice: 'The article is ready for review' }, 'Exercise submitted');
+    }));
     if (ui.explore && state.submitted && !ui.canDebrief(state, 0)) {
       editor.append(action('Review model article', () => ui.revealDebrief(0)));
     }

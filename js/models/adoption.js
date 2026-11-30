@@ -83,6 +83,7 @@ export function renderAdoption(scene, step, ui) {
     view.append(element('div', undefined, { class: 'rollout-copy' }));
     const labels = ['Coverage starts limited', 'Coaching helps people capture and refine useful knowledge', 'Benefits develop as more articles become usable and findable'];
     view.firstChild.append(...labels.slice(0, step).map(label => element('p', label)));
+    if (step) view.append(renderNetwork(step, 'rollout'));
     if (step >= 1) view.append(action('No results', () => ui.panel('No results', [
       element('p', 'Refine your search with a symptom, exact error or relevant environment. If a reusable gap remains, capture what you know within your permissions'),
     ])));

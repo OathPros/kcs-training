@@ -49,3 +49,11 @@ The original curriculum is retained byte-for-byte. The design specification and 
 The site has no runtime dependencies. Serve the repository from a static server for development. GitHub Actions packages only the files listed in `scripts/stage-pages.sh`, which use relative paths under `/kcs-training/`.
 
 For matching CI checks, use Node 24, run `npm ci` and `npx playwright install chromium`, then run `npm test`. In Codex Cloud with system Chromium, use `KCS_CHROMIUM=/usr/bin/chromium npm test`. Set `KCS_SCREENSHOTS` to an existing output directory to retain the opening review captures. The course overview lists completed runtime scenes. The full curriculum and implementation evidence are in `docs/`.
+
+## Maintaining the course
+
+The runtime registry is in `data/course.js`. Module data defines each scene's headline, reveals, examples and facilitator guidance. Shared DOM renderers are in `js/models/`. The extracted source data in later modules can be regenerated with `python3 scripts/extract-scene-source.py FIRST LAST DESTINATION` after curriculum updates. Review changes against the storyboard and keep authored exercises and acceptance tests in sync.
+
+Use **Explore** for independent practice. Use **Facilitator notes** to open the synchronized presenter window on a private screen. Presenter mode also works as an explicit same-tab recovery route. Notes and answers are kept off the projected canvas until the appropriate action. This display separation is client-side. All simulations use fictional information and save locally in the browser. Halo opens independently for the instructor's live demonstrations.
+
+Deployment evidence is available in GitHub Actions. The [verification report](reports/VERIFICATION.md) describes the configuration, browser checks and visual evidence. The scene ledger and development log stay outside the Pages artifact.

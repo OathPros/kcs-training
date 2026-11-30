@@ -103,7 +103,9 @@ function render() {
   get('intro').textContent = scene.intro ?? '';
   get('intro').hidden = !scene.intro;
   const visibleStep = ui.explore ? scene.steps.length : step();
-  get('visual').replaceChildren(scene.component === 'network' ? renderNetwork(visibleStep) : scene.module === 6 && scene.slide >= 36 ? renderArticlePractice(scene, visibleStep, ui) : moduleRenderers[scene.module](scene, visibleStep, ui));
+  const renderer = scene.module === 6 && scene.slide >= 36 ? renderArticlePractice : moduleRenderers[scene.module];
+  const visual = scene.component === 'network' ? renderNetwork(visibleStep) : renderer(scene, visibleStep, ui);
+  get('visual').replaceChildren(visual);
   if (scene.slide === 45 && findScene('scene-46')) renderBreak();
   get('position').textContent = `Scene ${scene.slide} of ${scenes.length}`;
   get('progress').max = scenes.length;
@@ -199,18 +201,27 @@ function sourceDetailsText() {
   if (scene.liveDemo && !presenter) return [list(scene.observations)];
   if (!scene.sourceSection) return [list(scene.details)];
   const content = [];
-  let items = [];
+  let group;
   const section = scene.sourceSection.replace(/```mermaid[\s\S]*?```\n*/g, '');
   for (const line of section.split('\n')) {
-    if (line.startsWith('- ')) {
-      items.push(line.slice(2).replaceAll('**', ''));
+    const match = line.match(/^(- |\d+\. )(?:\[ \] )?(.*)$/);
+    if (match) {
+      const style = match[1] === '- ' ? 'ul' : 'ol';
+      if (!group || group.localName !== style) {
+        group = element(style);
+        content.push(group);
+      }
+      group.append(element('li', match[2].replaceAll('**', '')));
       continue;
     }
-    if (items.length) content.push(list(items));
-    items = [];
-    if (line && !line.startsWith('|')) content.push(element('p', line.replaceAll('**', '')));
+    group = undefined;
+    if (line && !line.startsWith('|')) {
+      let label = line.replace(/^#{1,6}\s+|^\*+|\*+$/g, '').replaceAll('**', '');
+      const heading = /^#{1,6}\s|^\*\*[^*]+\*\*$/.test(line);
+      if (heading) label = label.replace(/[.?!:]$/, '');
+      content.push(element(heading ? 'h4' : 'p', label));
+    }
   }
-  if (items.length) content.push(list(items));
   return content;
 }
 

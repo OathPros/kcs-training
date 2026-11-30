@@ -75,3 +75,9 @@
 - Implemented scenes 58–64, the searchable FAQ, printable desk aid, closing network and 14 offline learning resources with optional external methodology links
 - Both staged Cloud tests passed, including all resource panels, assessment separation, 13 FAQ entries, ten persisted desk-aid checks, print styling and the closing link
 - Next action: verify complete scene 53, E2 and E3 action paths, run a final presentation and accessibility sweep, correct issues and verify the deployed artifact
+
+## Final integration
+
+- Confirmed Actions run 46428037732 deployed the 64-scene checkpoint, and matched its live registry to commit edc5aea. Checked the four external methodology links and confirmed the live Pages artifact excludes the coverage ledger
+- Exercised all three assessment submissions, full scene 53 save and close, resolving-team record association, and the four-viewport presentation sweep. Corrected early reveals and search button contrast. Added automated accessibility checks and recorded Cloud, browser and print evidence in reports
+- Next action: confirm this integration commit deploys, then use the private presenter window to rehearse live Halo delivery

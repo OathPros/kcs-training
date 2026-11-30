@@ -1,7 +1,7 @@
 import { assessment, rubric, scenarios } from '../../data/application.js';
 import { element, list } from '../elements.js';
 import { articleEditor } from './article-editor.js';
-import { action, searchWorkspace } from './search.js';
+import { action, articleFields, searchWorkspace } from './search.js';
 import { demoBriefing } from './tickets.js';
 import { decisionPractice } from './create.js';
 
@@ -91,8 +91,20 @@ function escalated(ui, fixture) {
       if (!state.drafted) section.append(action('Save internal knowledge draft', () => {
         if (ui.activity().draft?.trim()) update({ drafted: true, notice: 'Internal draft saved for the resolving team' }, 'Draft saved');
       }));
-      if (state.drafted && !state.linked) section.append(action('Associate verified resolution record', () => update(
-        { linked: true, notice: 'Resolving team’s verified record associated with the ticket. The draft remains incomplete' }, 'Record associated')));
+      if (state.drafted) {
+        const record = {
+          id: 'D-R01', title: 'Shared template rendering restored',
+          issue: 'Only shared report templates load blank', environment: fixture.environment,
+          confidence: 'Verified outcome / Internal handoff record', audience: 'Internal',
+          resolution: 'The resolving team corrected the shared template rendering configuration under its authorized procedure. The requestor confirmed shared templates display correctly. Request the approved technical procedure from the resolving team before reusing these findings as resolution instructions',
+        };
+        const details = element('details');
+        details.append(element('summary', 'Read the resolving team record'), articleFields(record));
+        section.append(details);
+        if (!state.linked) section.append(action('Associate verified resolution record', () => update(
+          { linked: true, linkedId: record.id, notice: 'Resolving team record associated. The draft still needs the approved procedure or reference' }, 'Record associated')));
+        else section.append(element('p', 'Associated record / ' + state.linkedId));
+      }
       if (state.linked && !state.closed) section.append(action('Close as assigned owner', () => update(
         { closed: true, notice: 'Resolving team closed the confirmed ticket' }, 'Ticket closed')));
     }

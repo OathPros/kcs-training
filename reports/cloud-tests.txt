@@ -1,0 +1,19 @@
+
+> test
+> node --test tests/*.test.js
+
+✔ Curriculum, storyboard and coverage map all scenes and preserve the schedule (6.419932ms)
+✔ Staged Pages checkpoint works at the repository subpath (41448.625135ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41851.142777
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

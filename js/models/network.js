@@ -27,7 +27,8 @@ function node(kind, label, detail, shown) {
 
 export function renderNetwork(step, variant) {
   const definition = variant === 'definition';
-  const figure = element('figure', undefined, { class: 'network', 'aria-label': 'From one ticket to shared knowledge' });
+  const rollout = variant === 'rollout';
+  const figure = element('figure', undefined, { class: 'network ' + (rollout ? 'network-light' : ''), 'aria-label': 'From one ticket to shared knowledge' });
   const flow = element('div', undefined, { class: 'network-flow' });
   const connectors = document.createElementNS(svgNamespace, 'svg');
   connectors.setAttribute('viewBox', '0 0 1000 300');
@@ -51,11 +52,12 @@ export function renderNetwork(step, variant) {
   if (definition) agents.append(node('ticket', 'Future ticket', 'Agent reuses and improves the article', step >= 3));
   else for (let i = 0; i < 3; i++) agents.append(node('agent', 'Agent', 'Reuses article', step >= 3));
   flow.append(connectors,
-    node(step ? 'resolved' : 'ticket', 'Requestor ticket', step ? 'Resolved' : 'Issue reported', true),
-    node('agent', 'Service agent', step ? 'Confirms resolution' : 'Investigates the issue', true),
-    node('article', 'Shared article', 'Ready for reuse', step >= 2), agents);
+    node(step && !rollout ? 'resolved' : 'ticket', 'Requestor ticket',
+      rollout ? 'A new issue' : step ? 'Resolved' : 'Issue reported', true),
+    node('agent', 'Service agent', rollout ? 'Searches and captures' : step ? 'Confirms resolution' : 'Investigates the issue', true),
+    node('article', 'Shared article', rollout ? 'Reviewed with a coach' : 'Ready for reuse', step >= 2), agents);
   figure.append(flow);
-  if (step >= 3 && !definition && variant !== 'closing') {
+  if (step >= 3 && !definition && !rollout && variant !== 'closing') {
     const practices = element('figcaption', undefined, { class: 'practice-line' });
     for (const label of ['Search', 'Reuse', 'Improve', 'Capture']) practices.append(element('span', label));
     figure.append(practices);

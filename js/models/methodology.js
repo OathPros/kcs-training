@@ -70,11 +70,13 @@ export function renderMethodology(scene, step, ui) {
     if (step >= 1) evolve.append(solve);
     if (step >= 5) evolve.append(select(ui, 3, selection, entries[3][0]), element('p', entries[3][1]));
     if (step >= 1) view.append(evolve);
-    if (entries[selection]) view.append(explanation(...entries[selection]));
-    if (typeof selection === 'string' && selection.startsWith('practice-')) {
+    const minimumStep = [1, 3, 4, 5];
+    const visibleSelection = typeof selection === 'number' && minimumStep[selection] <= step;
+    if (visibleSelection) view.append(explanation(...entries[selection]));
+    if (step >= 2 && typeof selection === 'string' && selection.startsWith('practice-')) {
       view.append(explanation(...practices[Number(selection.slice(9))].slice(1)));
     }
-    if (selection !== undefined && selection !== -1) view.append(select(ui, -1, selection, 'Overview'));
+    if (visibleSelection || step >= 2 && typeof selection === 'string') view.append(select(ui, -1, selection, 'Overview'));
     return view;
   }
   if (scene.component === 'behaviours') {
@@ -84,7 +86,7 @@ export function renderMethodology(scene, step, ui) {
     view.append(index, explanation(...scene.behaviours[current]));
     return view;
   }
-  const current = selection ?? step;
+  const current = Math.min(selection ?? step, step);
   const timeline = element('div', undefined, { class: 'actions lesson-index' });
   scene.revisions.slice(0, step + 1).forEach(([label], i) => timeline.append(select(ui, i, current, label)));
   const [, title, excerpt] = scene.revisions[current];
