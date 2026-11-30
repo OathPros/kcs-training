@@ -90,3 +90,4 @@
 - Next action: confirm the GitHub Pages run and compare the published UI files with this commit.
 
 - The first CI run sampled menu visibility before Chromium had entered fullscreen. The test now waits for the fullscreen-only exit control before asserting that both menus are hidden.
+- CI also found vertical overflow in the behaviours layout on a shorter projection viewport. The compact typography and spacing now cover desktop heights up to 950 pixels.

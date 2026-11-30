@@ -196,7 +196,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
         await page.goto(url + '#' + scene.id);
         await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
-        if (width >= 1366) assert.equal(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight), false, scene.id + ' projector overflow');
+        if (width >= 1366) assert.equal(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight), false, scene.id + ' projector overflow at ' + width + '×' + height);
         if (process.env.KCS_SCREENSHOTS && [1366, 390].includes(width)) {
           await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `${scene.id}-${width}.png`), fullPage: true });
         }
@@ -234,7 +234,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 768], [390, 844]]) {
       await page.setViewportSize({ width, height });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
-      if (width >= 1366) assert.equal(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight), false, scene.id + ' projector overflow');
+      if (width >= 1366) assert.equal(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight), false, scene.id + ' projector overflow at ' + width + '×' + height);
       if (process.env.KCS_SCREENSHOTS && [1366, 390].includes(width)) {
         await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `${scene.id}-${width}.png`), fullPage: true });
       }
@@ -283,7 +283,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
         await page.goto(url + '#' + scene.id);
         await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
-        if (width >= 1366) assert.equal(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight), false, scene.id + ' projector overflow');
+        if (width >= 1366) assert.equal(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight), false, scene.id + ' projector overflow at ' + width + '×' + height);
         if (process.env.KCS_SCREENSHOTS && [1366, 390].includes(width)) {
           await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `${scene.id}-${width}.png`), fullPage: true });
         }
