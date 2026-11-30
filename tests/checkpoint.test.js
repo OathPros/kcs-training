@@ -101,6 +101,15 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     await page.locator('#exit-fullscreen').waitFor();
     assert.equal(await page.locator('.masthead').isVisible(), false);
     assert.equal(await page.locator('.controls').isVisible(), false);
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    const diagram = await page.locator('.network-flow').boundingBox();
+    const practices = await page.locator('.practice-line').boundingBox();
+    assert.ok(diagram.width >= 1500 && diagram.height >= 450, 'Opening diagram should fill the projection canvas');
+    assert.ok(practices.y + practices.height <= 1080, 'Opening practices should fit on the projection display');
+    if (process.env.KCS_SCREENSHOTS) {
+      await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, 'scene-01-fullscreen.png') });
+    }
+    await page.setViewportSize({ width: 1366, height: 768 });
     await page.keyboard.press('ArrowRight');
     await page.getByRole('heading', { name: scenes[1].headline }).waitFor();
     await page.keyboard.press('ArrowLeft');

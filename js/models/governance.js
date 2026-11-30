@@ -24,12 +24,18 @@ export function renderGovernance(scene, step, ui) {
   if (scene.component === 'maturation') {
     const rows = scene.comparison.slice(1);
     const id = state.selection;
-    if (step) view.append(controls(rows.slice(0, step).map(([label]) => label.replaceAll('**', '')), 'selection', id));
-    if (id !== undefined && id < step) view.append(element('p', rows[id][1].replaceAll('**', '')), element('p', scene.effects[id]));
-    if (step >= 5) view.append(element('p', 'Illustrative path / Work in progress → Not validated → Validated. Evidence and permissions determine the starting point and any changes'));
     if (step) {
-      view.append(element('h2', 'Intended audience'), controls(['Internal', 'Partner', 'External'], 'audience', state.audience ?? 0),
+      const confidence = element('section', undefined, { class: 'confidence-panel' });
+      confidence.append(element('h2', 'Article confidence'),
+        controls(rows.slice(0, step).map(([label]) => label.replaceAll('**', '')), 'selection', id));
+      if (id !== undefined && id < step) {
+        confidence.append(element('p', rows[id][1].replaceAll('**', '')), element('p', scene.effects[id]));
+      }
+      if (step >= 5) confidence.append(element('p', 'Illustrative path / Work in progress → Not validated → Validated. Evidence and permissions determine the starting point and any changes'));
+      const audience = element('section', undefined, { class: 'audience-panel' });
+      audience.append(element('h2', 'Intended audience'), controls(['Internal', 'Partner', 'External'], 'audience', state.audience ?? 0),
         element('p', 'An audience selection does not publish the article. Use only the audience your role and the article’s content permit'));
+      view.append(confidence, audience);
     }
   } else if (scene.component === 'unresolved') {
     const allowed = state.allowed ?? true;

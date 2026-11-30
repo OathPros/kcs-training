@@ -18,8 +18,8 @@ function icon(name) {
   return svg;
 }
 
-function node(kind, label, detail, shown) {
-  const group = element('div', undefined, { class: 'network-node' });
+function node(kind, label, detail, shown, role = kind) {
+  const group = element('div', undefined, { class: 'network-node network-node--' + role });
   group.hidden = !shown;
   group.append(icon(kind), element('strong', label), element('span', detail));
   return group;
@@ -28,7 +28,8 @@ function node(kind, label, detail, shown) {
 export function renderNetwork(step, variant) {
   const definition = variant === 'definition';
   const rollout = variant === 'rollout';
-  const figure = element('figure', undefined, { class: 'network ' + (rollout ? 'network-light' : ''), 'aria-label': 'From one ticket to shared knowledge' });
+  const opening = !variant;
+  const figure = element('figure', undefined, { class: 'network' + (opening ? ' network-opening' : rollout ? ' network-light' : ''), 'aria-label': 'From one ticket to shared knowledge' });
   const flow = element('div', undefined, { class: 'network-flow' });
   const connectors = document.createElementNS(svgNamespace, 'svg');
   connectors.setAttribute('viewBox', '0 0 1000 300');
@@ -49,11 +50,12 @@ export function renderNetwork(step, variant) {
     connectors.append(edge);
   }
   const agents = element('div', undefined, { class: 'network-agents' });
+  agents.hidden = step < 3;
   if (definition) agents.append(node('ticket', 'Future ticket', 'Agent reuses and improves the article', step >= 3));
   else for (let i = 0; i < 3; i++) agents.append(node('agent', 'Agent', 'Reuses article', step >= 3));
   flow.append(connectors,
     node(step && !rollout ? 'resolved' : 'ticket', 'Requestor ticket',
-      rollout ? 'A new issue' : step ? 'Resolved' : 'Issue reported', true),
+      rollout ? 'A new issue' : step ? 'Resolved' : 'Issue reported', true, 'ticket'),
     node('agent', 'Service agent', rollout ? 'Searches and captures' : step ? 'Confirms resolution' : 'Investigates the issue', true),
     node('article', 'Shared article', rollout ? 'Reviewed with a coach' : 'Ready for reuse', step >= 2), agents);
   figure.append(flow);

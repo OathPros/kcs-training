@@ -10,12 +10,39 @@ function button(label, handler, attributes) {
 
 export function workflowDiagram(step, select) {
   const flow = element('div', undefined, { class: 'ticket-flow', 'aria-label': 'Ticket handling workflow' });
-  const positions = ['receive', 'capture', 'search', 'relevant', 'existing', 'gap', 'confirm', 'link', 'close'];
-  const limits = [0, 2, 4, 6, 7, 9];
-  for (const [index, [label, explanation]] of workflow.slice(0, limits[step]).entries()) {
-    flow.append(button(label, () => select(label, explanation), { class: positions[index] }));
+  const phases = [
+    { title: 'Intake and search', start: 0, end: 3 },
+    { title: 'Knowledge decision', start: 3, end: 6 },
+    { title: 'Resolve and close', start: 6, end: 9 },
+  ];
+  const visible = [0, 2, 4, 6, 7, 9][step];
+  for (const { title, start, end } of phases) {
+    if (start >= visible) break;
+    const phase = element('section', undefined, { class: 'workflow-phase' });
+    phase.append(element('h2', title));
+    const path = element('ol', undefined, { class: 'workflow-path' });
+    const makeItem = ([label, explanation]) => {
+      const item = element('li');
+      item.append(button(label, () => select(label, explanation)));
+      return item;
+    };
+    if (start === 3) {
+      const decision = makeItem(workflow[start]);
+      if (visible >= end) {
+        const outcomes = element('ul', undefined, { class: 'workflow-outcomes' });
+        outcomes.append(...workflow.slice(start + 1, end).map(makeItem));
+        decision.append(outcomes);
+      }
+      path.append(decision);
+    } else {
+      path.append(...workflow.slice(start, Math.min(end, visible)).map(makeItem));
+    }
+    phase.append(path);
+    if (start === 3 && step >= 3) {
+      phase.append(element('p', 'Return to Search when new findings change the issue', { class: 'return-path' }));
+    }
+    flow.append(phase);
   }
-  if (step >= 3) flow.append(element('p', 'Return to Search when new findings change the issue', { class: 'return-path' }));
   return flow;
 }
 

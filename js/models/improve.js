@@ -154,8 +154,13 @@ export function renderImprove(scene, step, ui) {
       { 'aria-pressed': String(selected === i) })));
     const [title, before, after] = differences[selected];
     const diff = element('section', undefined, { class: 'improvement-diff-content' });
-    diff.append(element('h2', title), element('h3', 'Before'), element('p', before),
-      element('h3', 'Proposed change'), element('p', after));
+    const versions = element('div', undefined, { class: 'revision-versions' });
+    for (const [label, text] of [['Before', before], ['Proposed change', after]]) {
+      const version = element('section');
+      version.append(element('h3', label), element('p', text));
+      versions.append(version);
+    }
+    diff.append(element('h2', title), versions);
     view.append(diff, navigation);
   } else if (scene.component === 'improve-live') {
     view.append(ui.explore && !state.paused ? editOrFlag(ui, cases.slice(0, 2), true) : demoBriefing(scene, ui));

@@ -91,3 +91,10 @@
 
 - The first CI run sampled menu visibility before Chromium had entered fullscreen. The test now waits for the fullscreen-only exit control before asserting that both menus are hidden.
 - CI also found vertical overflow in the behaviours layout on a shorter projection viewport. The compact typography and spacing now cover desktop heights up to 950 pixels.
+
+## Projection composition revision
+
+- Rebuilt the opening network around the shared article. Expanded the fullscreen canvas and made the diagram and action words legible at 1920×1080.
+- Differentiated shared layouts for workflows, live demos, comparisons, knowledge exercises and lifecycle decisions. Preserved scene order, reveals and interactive controls.
+- Cloud Chromium passed the full staged suite and the viewport sweep. Visually reviewed the opening at 1920×1080 and representative workflow, revision and lifecycle scenes.
+- Next action: verify the Pages workflow and the new live assets.

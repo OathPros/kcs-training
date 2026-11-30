@@ -205,8 +205,6 @@ body:has(#kcs-course) { margin: 0; }
   margin-block: .75rem;
 }
 #kcs-course .ticket-flow button { border-inline-start: 3px solid var(--brand-red); background: var(--soft-grey); text-align: start; }
-#kcs-course .ticket-flow .relevant, #kcs-course .ticket-flow .confirm { grid-column: 1 / -1; }
-#kcs-course .ticket-flow .existing, #kcs-course .ticket-flow .gap { background: var(--soft-red); }
 #kcs-course .ticket-flow .return-path { grid-column: 1 / -1; margin: .15rem 0; color: var(--muted); }
 #kcs-course button:disabled { opacity: .6; cursor: default; }
 #kcs-course .workspace-panes { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
@@ -395,3 +393,145 @@ body:has(#kcs-course) { margin: 0; }
 #kcs-course:not(:fullscreen) .behaviour-example .model-detail h2 { font-size: 1.85rem; }
 #kcs-course:not(:fullscreen) .behaviour-example .model-detail p { font-size: clamp(1rem, 1.25vw, 1.2rem); }
 #kcs-course:not(:fullscreen) .behaviour-application { margin-top: .7rem; }
+
+/* Projection compositions */
+#kcs-course .network-opening .network-node--article {
+  color: var(--white);
+  background: var(--red-dark);
+  padding: clamp(.8rem, 2vw, 2rem);
+  min-height: 9rem;
+  align-content: center;
+}
+#kcs-course .network-opening .network-node--article span { color: var(--white); }
+#kcs-course .network-opening .network-connectors path { stroke-width: 2; }
+#kcs-course .network-opening .practice-line {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: 1rem;
+  border-block-start: 1px solid #83616a;
+  padding-top: .75rem;
+}
+#kcs-course .network-opening .practice-line span::after { content: none; }
+
+#kcs-course .ticket-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.75rem, 3vw, 2.75rem);
+  align-items: stretch;
+}
+#kcs-course .workflow-phase {
+  min-width: 0;
+  padding: clamp(.8rem, 2vw, 1.4rem);
+  background: var(--soft-grey);
+  border-block-start: 4px solid var(--red-accessible);
+}
+#kcs-course .workflow-phase h2 { margin: 0 0 .65rem; color: var(--red-accessible); font-size: clamp(1.15rem, 1.8vw, 1.65rem); }
+#kcs-course .workflow-path { list-style: none; margin: 0; padding: 0; }
+#kcs-course .workflow-path li + li { border-block-start: 1px solid var(--structural-grey); margin: 0; }
+#kcs-course .workflow-path button {
+  border: 1px solid transparent;
+  border-inline-start: 0;
+  background: transparent;
+  inline-size: 100%;
+  padding-inline: 0;
+}
+#kcs-course .workflow-path button:hover { color: var(--red-accessible); }
+#kcs-course .workflow-phase:nth-child(2) { background: var(--soft-red); }
+#kcs-course .workflow-phase .return-path { margin-block-start: .55rem; }
+#kcs-course #panel .ticket-flow { grid-template-columns: 1fr; }
+
+#kcs-course .demo-brief {
+  margin-block: 1rem;
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.3fr);
+  gap: .75rem clamp(1rem, 4vw, 4rem);
+  padding: clamp(1rem, 3vw, 3rem);
+  border-inline-start: 5px solid var(--brand-red);
+  background: var(--soft-grey);
+}
+#kcs-course .demo-brief h2 { margin: 0; }
+#kcs-course .demo-brief ul { margin: 0; padding-inline-start: 1.3rem; font-size: clamp(1.05rem, 1.65vw, 1.65rem); }
+#kcs-course .demo-brief li::marker { color: var(--red-accessible); }
+#kcs-course .demo-brief button { grid-column: 2; justify-self: start; }
+#kcs-course .demo-brief [role="status"] { grid-column: 2; margin: 0; }
+
+#kcs-course .journey section { background: var(--soft-grey); padding: clamp(1rem, 2vw, 1.8rem); }
+#kcs-course .journey section:nth-child(2) { background: var(--soft-red); }
+#kcs-course .journey button { font-size: clamp(1rem, 1.3vw, 1.25rem); }
+#kcs-course .revision-versions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+#kcs-course .revision-versions section { padding: clamp(.7rem, 2vw, 1.5rem); background: var(--white); }
+#kcs-course .revision-versions section + section { background: var(--soft-red); }
+#kcs-course .revision-versions h3 { margin: 0; color: var(--red-accessible); }
+#kcs-course .workflow-outcomes {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem;
+  padding: 0; list-style: none;
+}
+#kcs-course .workflow-outcomes li { margin: 0; padding-inline: .45rem; border: 0; background: var(--white); }
+#kcs-course .learning-article { border-inline-start-width: 5px; }
+#kcs-course .workspace-panes > section { border-block-start: 3px solid var(--structural-grey); }
+#kcs-course .workspace-panes > .article-reader { border-block-start-color: var(--red-accessible); }
+#kcs-course .decision-gates fieldset { border-block-start: 3px solid var(--red-accessible); background: var(--soft-grey); }
+
+@media (min-width: 1000px) {
+  #kcs-course:fullscreen .scene { width: min(1680px, calc(100% - 8vw)); }
+  #kcs-course:fullscreen .network-opening { margin-block-start: clamp(1.25rem, 4dvh, 3rem); }
+  #kcs-course:fullscreen .network-opening .network-flow { min-height: clamp(300px, 47dvh, 610px); }
+  #kcs-course:fullscreen .network-opening .network-node strong { font-size: clamp(1.2rem, 1.9vw, 2.1rem); }
+  #kcs-course:fullscreen .network-opening .network-node span { font-size: clamp(1rem, 1.2vw, 1.35rem); }
+  #kcs-course:fullscreen .network-opening .network-flow > .network-node > svg {
+    width: clamp(66px, 7.2vw, 125px);
+    height: auto;
+    padding: clamp(.7rem, 1.55vw, 1.5rem);
+  }
+  #kcs-course:fullscreen .network-opening .network-node--article { min-height: clamp(11rem, 24dvh, 19rem); }
+  #kcs-course:fullscreen .network-opening .network-agents { gap: clamp(.2rem, 3.2dvh, 2rem); }
+  #kcs-course:fullscreen .network-opening .network-agents svg { width: clamp(34px, 3vw, 52px); height: auto; }
+  #kcs-course:fullscreen .network-opening .practice-line { padding-top: 1rem; font-size: clamp(1.5rem, 3.4vw, 3.25rem); }
+  #kcs-course:fullscreen :is(.comparison td, .journey button, .workflow-path button) { font-size: clamp(1.15rem, 1.6vw, 1.65rem); }
+  #kcs-course:fullscreen .demo-brief { min-height: min(41dvh, 28rem); align-content: center; }
+  #kcs-course:fullscreen .journey section { min-height: min(35dvh, 21rem); }
+}
+@media (max-width: 720px) {
+  #kcs-course .ticket-flow, #kcs-course .demo-brief, #kcs-course .revision-versions { grid-template-columns: minmax(0, 1fr); }
+  #kcs-course .demo-brief :is(button, [role="status"]) { grid-column: 1; }
+  #kcs-course .network-opening .practice-line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+#kcs-course .maturation {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+}
+#kcs-course :is(.confidence-panel, .audience-panel, .measures .anatomy-layout > section) {
+  padding: clamp(1rem, 2.4vw, 2.25rem);
+  background: var(--soft-grey);
+}
+#kcs-course :is(.audience-panel, .measures .anatomy-layout > section + section) { background: var(--soft-red); }
+#kcs-course .confidence-panel button { border-block-end-color: var(--structural-grey); }
+#kcs-course .search-sequence li { padding: clamp(.75rem, 1.8vw, 1.5rem); background: var(--soft-grey); }
+#kcs-course .search-sequence li:last-child { background: var(--soft-red); }
+@media (min-width: 1000px) {
+  #kcs-course:fullscreen :is(.practices, .principles):has(.model-detail) {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem clamp(2rem, 5vw, 5rem);
+  }
+  #kcs-course:fullscreen :is(.practices, .principles):has(.model-detail) .radial {
+    grid-row: 1 / span 3;
+    width: 100%;
+    grid-template-rows: repeat(3, minmax(6rem, 12dvh));
+  }
+  #kcs-course:fullscreen :is(.practices, .principles) :is(.radial button, .radial-centre, .model-detail p) {
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
+  }
+  #kcs-course:fullscreen :is(.maturation, .measures) p,
+  #kcs-course:fullscreen .measures li { font-size: clamp(1rem, 1.5vw, 1.5rem); }
+}
+@media (max-width: 720px) {
+  #kcs-course .maturation { grid-template-columns: minmax(0, 1fr); }
+}
