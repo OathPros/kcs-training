@@ -347,5 +347,76 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
       }
     }
   }
+  if (scenes.some(scene => scene.id === 'scene-29')) {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(url + '#scene-25');
+    await page.getByRole('button', { name: 'Missing prerequisite' }).click();
+    await page.getByText(/Decide whether you can confidently/).waitFor();
+    await page.getByRole('button', { name: 'No meaningful change' }).click();
+    await page.getByText(/Reuse it without an edit/).waitFor();
+    await page.goto(url + '#scene-26');
+    const confidence = page.locator('fieldset').filter({ hasText: 'Confident in the correction' });
+    const permission = page.locator('fieldset').filter({ hasText: 'Authorized to edit' });
+    for (const confident of ['Yes', 'No']) {
+      for (const allowed of ['Yes', 'No']) {
+        await confidence.getByRole('button', { name: confident, exact: true }).click();
+        await permission.getByRole('button', { name: allowed, exact: true }).click();
+        assert.match(await page.locator('.decision-result').innerText(), confident === 'Yes' && allowed === 'Yes' ? /^Fix it/ : /^Flag it/);
+      }
+    }
+    await page.getByRole('button', { name: 'Reset decision' }).click();
+    assert.equal(await page.locator('.decision-result').count(), 0);
+
+    await page.goto(url + '#scene-27');
+    assert.equal(await page.locator('#visual button').count(), 10);
+    await page.getByRole('button', { name: 'Make the title findable' }).click();
+    await page.locator('.improvement-diff-content').getByText('Access issue', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Presentation', exact: true }).click();
+    await page.goto(url + '#scene-28');
+    await page.getByRole('button', { name: 'Pause for live demonstration' }).click();
+    await page.getByRole('button', { name: 'Resume course' }).click();
+    await page.getByRole('button', { name: 'Explore', exact: true }).click();
+    await page.getByRole('button', { name: 'Edit article' }).click();
+    await page.getByRole('textbox', { name: 'Updated issue text' }).fill('Alternative error: Report viewer access not assigned');
+    await page.getByRole('button', { name: 'Preview revision' }).click();
+    await page.getByRole('button', { name: 'Save revision' }).click();
+    await page.getByText('Revision saved to B1', { exact: true }).waitFor();
+
+    await page.goto(url + '#scene-29');
+    await page.getByRole('button', { name: 'Edit article' }).click();
+    await page.getByRole('textbox', { name: 'Updated issue text' }).fill('Report viewer access not assigned');
+    await page.getByRole('textbox', { name: 'Reason for the action' }).fill('Verified alias for the same issue');
+    await page.getByRole('button', { name: 'Preview revision' }).click();
+    await page.getByRole('button', { name: 'Save revision' }).click();
+    for (const label of ['Suspected incorrect instruction', 'No editing permission']) {
+      await page.getByRole('button', { name: label, exact: true }).click();
+      assert.equal(await page.getByRole('button', { name: 'Edit article' }).isDisabled(), true);
+      await page.getByRole('button', { name: 'Flag article' }).click();
+      await page.getByRole('textbox', { name: 'Actionable feedback' }).fill(label === 'No editing permission'
+        ? 'Add the approved access authorization prerequisite'
+        : 'Previous export option is absent. Verify current navigation');
+      await page.getByRole('textbox', { name: 'Reason for the action' }).fill(label);
+      await page.getByRole('button', { name: 'Submit feedback' }).click();
+      await page.getByText(/Feedback saved for B[23]/).waitFor();
+    }
+    await page.getByRole('button', { name: 'Submit exercise' }).click();
+    await page.getByRole('button', { name: 'Review decisions' }).click();
+    await page.getByRole('heading', { name: 'Debrief', exact: true }).waitFor();
+    await page.reload();
+    await page.getByRole('heading', { name: 'Debrief', exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Reset workspace' }).click();
+    assert.equal(await page.getByRole('heading', { name: 'Debrief', exact: true }).count(), 0);
+    for (const [width, height] of [[1366, 768], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      for (const scene of scenes.slice(24, 29)) {
+        await page.goto(url + '#' + scene.id);
+        await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
+        if (process.env.KCS_SCREENSHOTS) {
+          await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `${scene.id}-${width}.png`), fullPage: true });
+        }
+      }
+    }
+  }
   assert.deepEqual(errors, []);
 });

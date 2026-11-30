@@ -34,3 +34,10 @@
 - Both staged Cloud tests passed, including failed search, wrong match, pause across refresh, link persistence and successful exercise submission and reset. Checked horizontal layout at desktop and mobile widths
 - GitHub Actions run 46424913353 verified and deployed Module 3
 - Next action: build scenes 25–29 from fixture B, starting with review lenses and the confidence and permission gates, then add revision and feedback workflows
+
+## Module 5 checkpoint
+
+- Completed scenes 25–29 with review lenses, confidence and permission gates, ten revision comparisons, a live handoff and three fictional improvement cases
+- Both staged tests passed. Verified the four gate combinations, revision preview and persistence, permission restrictions, feedback, debrief and reset
+- GitHub Actions run 46425500868 verified and deployed Module 4
+- Next action: implement the reusable creation decision, capture timeline and article anatomy in scenes 30–35, then extend the model and editor through scene 45

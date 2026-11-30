@@ -260,3 +260,13 @@ body:has(#kcs-course) { margin: 0; }
 @media (max-width: 640px) {
   #kcs-course .search-sequence { grid-template-columns: 1fr; }
 }
+#kcs-course .decision-gates { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+#kcs-course .decision-gates fieldset { flex: 1 1 15rem; margin: 0; border: 1px solid var(--structural-grey); }
+#kcs-course .decision-gates legend { font-weight: 650; }
+#kcs-course .decision-gates .decision-result { flex-basis: 100%; background: var(--soft-grey); padding: .75rem; }
+#kcs-course .improvement-diff-content { padding: .75rem 1rem; border-inline-start: 3px solid var(--brand-red); background: var(--soft-grey); }
+#kcs-course .improvement-diff-content h3 { margin-bottom: 0; }
+#kcs-course .improvement-diff-content p { margin-top: .15rem; }
+#kcs-course .improvement-workspace label, #kcs-course .improvement-workspace textarea { display: block; width: 100%; font: inherit; }
+#kcs-course .improvement-workspace label { font-weight: 650; }
+#kcs-course .improvement-workspace textarea { margin-block: .25rem .6rem; padding: .5rem; border: 1px solid var(--muted); }

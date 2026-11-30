@@ -376,8 +376,10 @@
       "durationMinutes": 4,
       "objective": "Assess article quality whenever it is used.",
       "acceptance": "A correct sufficient article may be reused unchanged; visible gap triggers decision not forced edit.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Complete versus missing prerequisite review outcomes. Both staged tests passed and horizontal layout checks passed at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -389,8 +391,10 @@
       "durationMinutes": 4,
       "objective": "Choose fix or flag based on confidence and authorization.",
       "acceptance": "All four combinations resolve correctly; safety/escalation guardrail visible; no duplicate option.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: All four confidence and permission paths plus reset. Both staged tests passed and horizontal layout checks passed at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -402,8 +406,10 @@
       "durationMinutes": 4,
       "objective": "Identify meaningful improvements that improve reuse.",
       "acceptance": "All ten types accessible; before/after visibly differ; no fabricated production instruction.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Ten selectable diffs with initial and corrected text. Both staged tests passed and horizontal layout checks passed at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -415,8 +421,10 @@
       "durationMinutes": 5,
       "objective": "Edit or flag existing knowledge using permitted actions.",
       "acceptance": "All notes steps present; local save/flag confirmation distinct; production routing not invented.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Pause and resume and B1 preview and save. Both staged tests passed and horizontal layout checks passed at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -428,8 +436,10 @@
       "durationMinutes": 3,
       "objective": "Choose fix or flag and verify submission.",
       "acceptance": "Each case records action, reason and saved revision/flag; permission gate disables editing for C with explanation.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: B1 verified revision, B2 and B3 flags, disabled editing, submission, debrief, refresh and reset. Both staged tests passed and horizontal layout checks passed at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {

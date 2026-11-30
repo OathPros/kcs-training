@@ -20,6 +20,8 @@ files=(
   data/workflow.js
   data/reuse.js
   data/reuse-source.js
+  data/improve.js
+  data/improve-source.js
   js/app.js
   js/elements.js
   js/models/network.js
@@ -29,6 +31,7 @@ files=(
   js/models/workspace.js
   js/models/search.js
   js/models/reuse.js
+  js/models/improve.js
 )
 for file in "${files[@]}"; do
   install -Dm644 "$file" "$target/$file"
