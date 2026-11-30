@@ -766,8 +766,10 @@
       "durationMinutes": 6,
       "objective": "Handle a known issue using existing knowledge from start to closure.",
       "acceptance": "Final action log includes successful outcome and A1 link, no article creation, all ten source steps represented.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Live handoff and successful confirmed reuse, link and closure. Both staged tests passed at desktop and mobile widths."
+      ],
       "issues": []
     },
     {
@@ -779,8 +781,10 @@
       "durationMinutes": 6,
       "objective": "Improve existing knowledge without creating a duplicate.",
       "acceptance": "Both role branches work; original article ID retained; no duplicate creation.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Live handoff plus saved revision and restricted feedback. Both staged tests passed at desktop and mobile widths."
+      ],
       "issues": []
     },
     {
@@ -792,8 +796,10 @@
       "durationMinutes": 7,
       "objective": "Create new knowledge when a verified reusable gap exists.",
       "acceptance": "All source phases represented; new article saved only after gap confirmed; appropriate status independent of audience.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "implemented",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Live handoff and two distinct searches before new article editor opens. Both staged tests passed at desktop and mobile widths."
+      ],
       "issues": []
     },
     {
@@ -805,8 +811,10 @@
       "durationMinutes": 6,
       "objective": "Maintain knowledge responsibility during escalation.",
       "acceptance": "Shared knowledge remains connected across handoff; no closure by wrong owner or unsupported resolution; no guessed escalation route.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Live handoff and simulated search, team transfer, confirmed outcome, draft, association and owner closure. Both staged tests passed at desktop and mobile widths."
+      ],
       "issues": []
     },
     {
@@ -818,8 +826,10 @@
       "durationMinutes": 5,
       "objective": "Make appropriate choices in frequent ambiguous situations.",
       "acceptance": "All ten decisions and explanations represented; no forced action when no reusable value; reset and revisit available.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Ten situations available and independent feedback. Both staged tests passed at desktop and mobile widths."
+      ],
       "issues": []
     },
     {
@@ -831,8 +841,10 @@
       "durationMinutes": 3,
       "objective": "Recognize behaviours that undermine knowledge quality.",
       "acceptance": "All 13 mistakes and corrected alternatives available; no irrelevant linking or quotas presented as good practice.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: All thirteen mistakes and corrected workflow. Both staged tests passed at desktop and mobile widths."
+      ],
       "issues": []
     },
     {
@@ -844,8 +856,10 @@
       "durationMinutes": 12,
       "objective": "Demonstrate practical competency on three previously unseen tickets.",
       "acceptance": "Three unseen cases present; submitted actions and reasoning retained; answer key facilitator-only until reveal; outcome based on quality, not counts.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "implemented",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Separate datasets, E1 submission, restricted permissions on E2, search gating on E3, presenter rubric and explicit debrief. Both staged tests passed at desktop and mobile widths."
+      ],
       "issues": []
     },
     {

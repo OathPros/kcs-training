@@ -55,7 +55,7 @@ export function renderNetwork(step, variant) {
     node('agent', 'Service agent', step ? 'Confirms resolution' : 'Investigates the issue', true),
     node('article', 'Shared article', 'Ready for reuse', step >= 2), agents);
   figure.append(flow);
-  if (step >= 3 && !definition) {
+  if (step >= 3 && !definition && variant !== 'closing') {
     const practices = element('figcaption', undefined, { class: 'practice-line' });
     for (const label of ['Search', 'Reuse', 'Improve', 'Capture']) practices.append(element('span', label));
     figure.append(practices);

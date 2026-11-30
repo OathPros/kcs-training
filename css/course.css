@@ -303,3 +303,9 @@ body:has(#kcs-course) { margin: 0; }
 @media (max-width: 640px) {
   #kcs-course .privacy-review { grid-template-columns: 1fr; }
 }
+#kcs-course .scenario-actions label, #kcs-course .scenario-actions textarea { display: block; width: 100%; font: inherit; }
+#kcs-course .scenario-actions textarea { border: 1px solid var(--muted); padding: .45rem; }
+#kcs-course .scenario-actions label { font-weight: 650; margin-top: .5rem; }
+#kcs-course .assessment select { font: inherit; margin: .25rem .45rem; min-height: 44px; max-width: 100%; }
+#kcs-course .workflow-errors li { margin-block: .25rem; }
+#kcs-course .workflow-errors li > button { text-align: start; }

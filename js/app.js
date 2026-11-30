@@ -9,6 +9,7 @@ import { renderImprove } from "./models/improve.js";
 import { renderCreate } from "./models/create.js";
 import { renderArticlePractice } from "./models/article-practice.js";
 import { renderGovernance } from "./models/governance.js";
+import { renderApplication } from "./models/application.js";
 
 const root = document.querySelector('#kcs-course');
 const get = id => root.querySelector('#' + id);
@@ -87,7 +88,7 @@ function paused() {
   return (scene.liveDemo && activity.paused) || (scene.slide === 45 && activity.break);
 }
 
-const moduleRenderers = [null, renderIntroduction, renderMethodology, renderTicketScene, renderReuse, renderImprove, renderCreate, renderGovernance];
+const moduleRenderers = [null, renderIntroduction, renderMethodology, renderTicketScene, renderReuse, renderImprove, renderCreate, renderGovernance, renderApplication];
 
 function render() {
   const number = scenes.indexOf(scene) + 1;
@@ -183,7 +184,7 @@ function details() {
 }
 
 function sourceDetails() {
-  if (scene.component === 'creation-practice' && !presenter) {
+  if (['creation-practice', 'application-decisions', 'assessment'].includes(scene.component) && scene.comparison && !presenter) {
     return [list(scene.comparison.slice(1).map(([situation]) => situation)), ...sourceDetailsText()];
   }
   if (scene.comparison) return [comparisonTable(scene.comparison), ...sourceDetailsText()];

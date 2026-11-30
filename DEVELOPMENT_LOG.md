@@ -62,3 +62,10 @@
 - Both staged Cloud tests passed. Checked break recovery, independent audience controls, privacy guardrails, review corrections and reset
 - GitHub Actions run 46426776759 verified and deployed scenes 01–45
 - Next action: finish the four end-to-end rehearsals, ten decisions, thirteen mistake corrections and isolated three-case assessment in scenes 51–57
+
+## Module 8 checkpoint
+
+- Implemented scenes 51–57, including four Halo handoffs, four fictional rehearsals, ten decision situations, thirteen workflow mistakes and three independent assessment cases with facilitator rubric
+- Staged browser tests passed for handoffs, known and escalated ticket closure, permission branches, assessment separation, evidence persistence and presenter-only debrief. The full save and close path for scene 53 and complete submissions for E2 and E3 remain final integration checks
+- GitHub Actions run 46427283080 verified and deployed scenes 01–50
+- Next action: finish scenes 58–64, printable desk aid and the Appendix C library, then exercise the remaining scenarios and run full integration checks

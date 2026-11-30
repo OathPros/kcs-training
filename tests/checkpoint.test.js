@@ -607,5 +607,115 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
       }
     }
   }
+  if (scenes.some(scene => scene.id === 'scene-57')) {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    const knowledgeSearch = async query => {
+      await page.getByRole('searchbox', { name: 'Search knowledge' }).fill(query);
+      await page.getByRole('button', { name: 'Search', exact: true }).click();
+    };
+    for (const slide of [51, 52, 53, 54]) {
+      await page.getByRole('button', { name: 'Presentation', exact: true }).click();
+      await page.goto(url + '#scene-' + slide);
+      await page.getByRole('button', { name: 'Pause for live demonstration' }).click();
+      await page.getByRole('button', { name: 'Resume course' }).click();
+      await page.getByRole('button', { name: 'Explore', exact: true }).click();
+    }
+    await page.goto(url + '#scene-51');
+    await knowledgeSearch('report viewer access not assigned');
+    await page.getByRole('button', { name: /Reporting Portal shows/ }).click();
+    await page.getByRole('textbox', { name: 'Applicability and decision rationale' }).fill('The requestor can sign in but lacks viewer access');
+    await page.getByRole('button', { name: 'Confirm simulated outcome' }).click();
+    await page.getByRole('button', { name: 'Link resolution article' }).click();
+    await page.getByRole('button', { name: 'Close ticket', exact: true }).click();
+    await page.getByText('Ticket completed in the training workspace', { exact: true }).waitFor();
+
+    await page.goto(url + '#scene-52');
+    await knowledgeSearch('viewer access');
+    await page.getByRole('button', { name: /viewer access missing/ }).click();
+    await page.getByRole('textbox', { name: 'Verified revision' }).fill('Add “Report viewer access not assigned” as alternate symptom');
+    await page.getByRole('button', { name: 'Save revision' }).click();
+    await page.getByText('Revision saved to B1').waitFor();
+    await page.getByRole('button', { name: 'Use view and feedback role' }).click();
+    await page.getByRole('textbox', { name: 'Actionable feedback' }).fill('Record the quoted error as another description of the existing case');
+    await page.getByRole('button', { name: 'Save feedback' }).click();
+    await page.getByText('Feedback saved for B1').waitFor();
+
+    await page.goto(url + '#scene-53');
+    await knowledgeSearch('Example Forms submit unavailable');
+    assert.equal(await page.getByRole('button', { name: 'Record a knowledge gap' }).count(), 0);
+    await knowledgeSearch('shared draft preview');
+    await page.getByRole('button', { name: 'Record a knowledge gap' }).click();
+    await page.getByRole('button', { name: 'Open article editor' }).click();
+    await page.getByRole('textbox', { name: 'Resolution', exact: true }).waitFor();
+
+    await page.goto(url + '#scene-54');
+    assert.equal(await page.getByRole('button', { name: 'Close as assigned owner' }).count(), 0);
+    await knowledgeSearch('shared report blank');
+    await page.getByRole('textbox', { name: 'Handoff evidence' }).fill('Only shared templates load blank. Personal templates work. Search results did not apply');
+    await page.getByRole('button', { name: 'Hand off to the resolving team' }).click();
+    await page.getByRole('button', { name: 'Review resolving team response' }).click();
+    await page.getByRole('textbox', { name: 'Reusable handoff findings' }).fill('Capture the verified outcome. Ask for approved rendering procedure');
+    await page.getByRole('button', { name: 'Save internal knowledge draft' }).click();
+    await page.getByRole('button', { name: 'Associate verified resolution record' }).click();
+    await page.getByRole('button', { name: 'Close as assigned owner' }).click();
+    await page.getByRole('heading', { name: 'Ticket closed' }).waitFor();
+
+    await page.goto(url + '#scene-55');
+    for (let i = 0; i < 10; i++) {
+      await page.getByText(`Situation ${i + 1} of 10`, { exact: true }).waitFor();
+      if (i < 9) await page.getByRole('button', { name: 'Next situation' }).click();
+    }
+    await page.getByRole('button', { name: 'Complete the ticket', exact: true }).click();
+    await page.getByRole('button', { name: 'Check decision' }).click();
+    await page.locator('.feedback').waitFor();
+    await page.goto(url + '#scene-56');
+    let mistakes = 0;
+    for (const label of ['Search', 'Article', 'Closure']) {
+      await page.locator('#visual').getByRole('button', { name: label, exact: true }).click();
+      mistakes += await page.locator('#visual li button').count();
+    }
+    assert.equal(mistakes, 13);
+    await page.getByRole('button', { name: 'Show corrected workflow' }).click();
+    await page.getByRole('button', { name: 'Link only knowledge that contributes to resolution' }).waitFor();
+
+    await page.goto(url + '#scene-57');
+    assert.equal(await page.getByRole('button', { name: 'Reveal debrief' }).count(), 0);
+    await knowledgeSearch('Guest mode saved searches');
+    await page.getByRole('button', { name: /saved searches unavailable in Guest mode/ }).click();
+    await page.getByRole('textbox', { name: 'Applicability and decision rationale' }).fill('Eligible anonymous account in Guest mode; use approved sign-in and verify saved searches');
+    await page.getByRole('button', { name: 'Confirm simulated outcome' }).click();
+    await page.getByRole('button', { name: 'Link resolution article' }).click();
+    await page.getByRole('button', { name: 'Submit assessment case' }).click();
+    await page.getByText('1 of 3 cases submitted').waitFor();
+    await page.getByRole('button', { name: 'B / Improve or flag' }).click();
+    await page.getByRole('button', { name: 'Save feedback' }).waitFor();
+    assert.equal(await page.getByRole('button', { name: 'Save revision' }).count(), 0);
+    await page.getByRole('button', { name: 'C / Identify a gap and create' }).click();
+    await knowledgeSearch('export archive');
+    assert.equal(await page.getByRole('button', { name: 'Record a knowledge gap' }).count(), 0);
+    await knowledgeSearch('read-only active copy');
+    await page.getByRole('button', { name: 'Record a knowledge gap' }).waitFor();
+    await page.reload();
+    await page.getByText('1 of 3 cases submitted').waitFor();
+    assert.equal(await page.getByRole('heading', { name: 'Case review' }).count(), 0);
+    const assessmentPresenter = await context.newPage();
+    await assessmentPresenter.goto(url + '?presenter=1#scene-57');
+    await assessmentPresenter.getByRole('button', { name: 'A / Find evaluate reuse and link' }).click();
+    await assessmentPresenter.getByRole('combobox', { name: 'Search and refinement' }).selectOption('Demonstrated');
+    await assessmentPresenter.getByRole('button', { name: 'Reveal debrief' }).click();
+    await page.getByRole('heading', { name: 'Case review' }).waitFor();
+    await assessmentPresenter.close();
+    for (const [width, height] of [[1366, 768], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      for (const scene of scenes.slice(50, 57)) {
+        await page.goto(url + '#' + scene.id);
+        await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
+        if (process.env.KCS_SCREENSHOTS) {
+          await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `${scene.id}-${width}.png`), fullPage: true });
+        }
+      }
+    }
+  }
   assert.deepEqual(errors, []);
 });

@@ -22,7 +22,7 @@ export function articleDocument(input = article, fields = [0, 1, 2, 3, 4, 5], ch
   return document;
 }
 
-function decisionPractice(scene, ui) {
+export function decisionPractice(scene, ui) {
   const state = ui.activity();
   const index = state.index ?? 0;
   const rows = scene.comparison.slice(1);

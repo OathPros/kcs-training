@@ -5,14 +5,15 @@ import { articleDocument } from './create.js';
 
 const forbidden = /Taylor Example|desk\s*42|10:15|C-T01|password\s*[:=]|token\s*[:=]/i;
 
-export function articleEditor(ui, fixture = formsFixture, demo = false) {
+export function articleEditor(ui, fixture = formsFixture, demo = false, options = {}) {
   const { workspace, state } = searchWorkspace(ui, {
     ...fixture, articles: [...fixture.articles, ...(ui.activity().saved ? [ui.activity().saved] : [])],
-  }, { exercise: true, sample: ['Example Forms submit unavailable', 'shared draft submit', 'preview submit'] });
+  }, { exercise: true, sample: options.assessment ? [] : ['Example Forms submit unavailable', 'shared draft submit', 'preview submit'] });
   const update = (patch, message) => ui.update({ ...ui.activity(), ...patch }, message);
   const editor = element('section', undefined, { class: 'article-editor' });
   editor.append(element('p', fixture.privateDetails));
-  if (state.attempts?.some(term => term.trim())) {
+  const searches = new Set((state.attempts ?? []).map(term => term.trim().toLowerCase()).filter(Boolean));
+  if (searches.size >= (options.requiredSearches ?? 1)) {
     editor.append(action('Record a knowledge gap', () => update({ gap: true }, 'Knowledge gap recorded')));
   }
   if (state.gap) {
@@ -89,6 +90,9 @@ export function articleEditor(ui, fixture = formsFixture, demo = false) {
     }, 'Saved article opened')));
     if (!state.linked) editor.append(action('Link saved article', () => update({ linked: true, notice: 'Article linked to ' + fixture.id }, 'Article linked')));
     else editor.append(element('p', 'Linked to ' + fixture.id));
+  }
+  if (state.linked && options.close && !state.closed) {
+    editor.append(action('Close ticket', () => update({ closed: true, notice: 'Ticket completed in the training workspace' }, 'Ticket closed')));
   }
   if (state.notice) editor.append(element('p', state.notice, { role: 'status' }));
   if (state.linked && !demo) {

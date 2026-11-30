@@ -28,6 +28,8 @@ files=(
   data/article-source.js
   data/governance.js
   data/governance-source.js
+  data/application.js
+  data/application-source.js
   js/app.js
   js/elements.js
   js/models/network.js
@@ -42,6 +44,7 @@ files=(
   js/models/article-editor.js
   js/models/article-practice.js
   js/models/governance.js
+  js/models/application.js
 )
 for file in "${files[@]}"; do
   install -Dm644 "$file" "$target/$file"
