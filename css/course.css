@@ -387,3 +387,11 @@ body:has(#kcs-course) { margin: 0; }
   #kcs-course .requestor-report blockquote { font-size: clamp(1.1rem, 1.6vw, 1.45rem); }
   #kcs-course .behaviour-example .model-detail p { font-size: clamp(1rem, 1.25vw, 1.2rem); }
 }
+/* Reserve projection-sized ticket text for the wider fullscreen canvas. */
+#kcs-course:not(:fullscreen) .behaviours { margin-top: 1.25rem; gap: 1.5rem; }
+#kcs-course:not(:fullscreen) .behaviour-index button { padding-block: .45rem; }
+#kcs-course:not(:fullscreen) .requestor-report { padding: 1.25rem; margin-bottom: 1rem; }
+#kcs-course:not(:fullscreen) .requestor-report blockquote { font-size: clamp(1.1rem, 1.6vw, 1.45rem); }
+#kcs-course:not(:fullscreen) .behaviour-example .model-detail h2 { font-size: 1.85rem; }
+#kcs-course:not(:fullscreen) .behaviour-example .model-detail p { font-size: clamp(1rem, 1.25vw, 1.2rem); }
+#kcs-course:not(:fullscreen) .behaviour-application { margin-top: .7rem; }
