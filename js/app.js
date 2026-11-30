@@ -8,6 +8,7 @@ import { renderReuse } from "./models/reuse.js";
 import { renderImprove } from "./models/improve.js";
 import { renderCreate } from "./models/create.js";
 import { renderArticlePractice } from "./models/article-practice.js";
+import { renderGovernance } from "./models/governance.js";
 
 const root = document.querySelector('#kcs-course');
 const get = id => root.querySelector('#' + id);
@@ -82,10 +83,11 @@ const ui = {
 };
 
 function paused() {
-  return scene.liveDemo && ui.activity().paused;
+  const activity = ui.activity();
+  return (scene.liveDemo && activity.paused) || (scene.slide === 45 && activity.break);
 }
 
-const moduleRenderers = [null, renderIntroduction, renderMethodology, renderTicketScene, renderReuse, renderImprove, renderCreate];
+const moduleRenderers = [null, renderIntroduction, renderMethodology, renderTicketScene, renderReuse, renderImprove, renderCreate, renderGovernance];
 
 function render() {
   const number = scenes.indexOf(scene) + 1;
@@ -98,6 +100,7 @@ function render() {
   get('intro').hidden = !scene.intro;
   const visibleStep = ui.explore ? scene.steps.length : step();
   get('visual').replaceChildren(scene.component === 'network' ? renderNetwork(visibleStep) : scene.module === 6 && scene.slide >= 36 ? renderArticlePractice(scene, visibleStep, ui) : moduleRenderers[scene.module](scene, visibleStep, ui));
+  if (scene.slide === 45 && findScene('scene-46')) renderBreak();
   get('position').textContent = `Scene ${scene.slide} of ${scenes.length}`;
   get('progress').max = scenes.length;
   get('progress').value = number;
@@ -109,6 +112,22 @@ function render() {
   get('bookmark').setAttribute('aria-pressed', String(state.bookmarks.includes(scene.id)));
   get('mode').textContent = state.mode === 'explore' ? 'Presentation' : 'Explore';
   if (presenter) renderPresenter();
+}
+
+function renderBreak() {
+  const activity = ui.activity();
+  if (activity.break) {
+    const message = element('p', '10-minute break', { role: 'status' });
+    const resume = element('button', 'Resume course', { class: 'primary' });
+    resume.addEventListener('click', () => ui.update({ ...ui.activity(), break: false }, 'Course resumed'));
+    get('visual').replaceChildren(message, resume);
+    return;
+  }
+  if (!ui.explore) {
+    const pause = element('button', 'Pause for a 10-minute break');
+    pause.addEventListener('click', () => ui.update({ ...ui.activity(), break: true }, 'Course paused'));
+    get('visual').append(pause);
+  }
 }
 
 function navigate(id, { historyMethod = 'pushState', focus = true, broadcast = true } = {}) {

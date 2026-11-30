@@ -545,5 +545,67 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
       }
     }
   }
+  if (scenes.some(scene => scene.id === 'scene-50')) {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.getByRole('button', { name: 'Presentation', exact: true }).click();
+    await page.goto(url + '#scene-45');
+    await page.getByRole('button', { name: 'Pause for a 10-minute break' }).click();
+    await page.reload();
+    await page.getByText('10-minute break', { exact: true }).waitFor();
+    assert.equal(await page.getByRole('button', { name: 'Next scene' }).count(), 0);
+    await page.getByRole('button', { name: 'Resume course' }).click();
+    await page.getByRole('button', { name: 'Next scene' }).click();
+    await page.getByRole('button', { name: 'Explore', exact: true }).click();
+    await page.getByRole('button', { name: 'Work in progress', exact: true }).click();
+    await page.getByRole('button', { name: 'External', exact: true }).click();
+    assert.equal(await page.getByRole('button', { name: 'Work in progress', exact: true }).getAttribute('aria-pressed'), 'true');
+    await page.getByText(/does not publish/).waitFor();
+    await page.getByRole('button', { name: 'Presentation', exact: true }).click();
+    await page.goto(url + '#scene-47');
+    await page.getByRole('button', { name: 'Capture what is known' }).click();
+    await page.getByText('Not yet known', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Check capture permission' }).click();
+    await page.getByRole('button', { name: 'Role cannot capture work in progress' }).click();
+    await page.getByText(/Keep the findings on the ticket/).waitFor();
+    await page.getByRole('button', { name: 'Continue or hand off' }).click();
+    await page.getByRole('button', { name: 'Show confirmed resolution' }).click();
+    await page.getByRole('heading', { name: 'Outcome confirmed' }).waitFor();
+    await page.getByRole('button', { name: 'Explore', exact: true }).click();
+    await page.goto(url + '#scene-48');
+    await page.getByRole('button', { name: 'Knowledge Domain Expert' }).click();
+    await page.getByText('Improving knowledge health within a domain').waitFor();
+    await page.goto(url + '#scene-49');
+    await page.getByRole('button', { name: 'External', exact: true }).click();
+    await page.getByRole('button', { name: 'Save reviewed article' }).click();
+    await page.getByText(/Review remaining restricted content/).waitFor();
+    for (const label of ['Simulated credential token', 'Customer name', 'Confidential agreement details', 'Screenshot with personal information']) {
+      await page.getByRole('button', { name: 'Remove ' + label }).click();
+    }
+    await page.getByRole('button', { name: 'Save reviewed article' }).click();
+    await page.getByText(/Review remaining restricted content/).waitFor();
+    await page.getByRole('button', { name: 'Internal', exact: true }).click();
+    await page.getByRole('button', { name: 'Save reviewed article' }).click();
+    await page.getByText(/Sanitized article saved/).waitFor();
+    await page.goto(url + '#scene-50');
+    const checks = page.locator('#visual input[type=checkbox]');
+    assert.equal(await checks.count(), 12);
+    for (const check of await checks.all()) await check.check();
+    await page.getByText(/Review complete/).waitFor();
+    await page.getByRole('button', { name: 'Review model corrections' }).click();
+    await page.getByText(/descriptive title/).waitFor();
+    await page.getByRole('button', { name: 'Reset review' }).click();
+    assert.equal(await page.locator('#visual input:checked').count(), 0);
+    for (const [width, height] of [[1366, 768], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      for (const scene of scenes.slice(45, 50)) {
+        await page.goto(url + '#' + scene.id);
+        await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
+        if (process.env.KCS_SCREENSHOTS) {
+          await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `${scene.id}-${width}.png`), fullPage: true });
+        }
+      }
+    }
+  }
   assert.deepEqual(errors, []);
 });

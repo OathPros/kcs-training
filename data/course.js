@@ -5,6 +5,7 @@ import { reuseScenes } from "./reuse.js";
 import { improveScenes } from "./improve.js";
 import { createScenes } from "./create.js";
 import { articleScenes } from "./article-scenes.js";
+import { governance } from "./governance.js";
 
 export const scenes = [{
   id: 'scene-01',
@@ -38,4 +39,4 @@ export const scenes = [{
     'Resolve the ticket first, then capture what the next agent can reuse. Point out how each person contributes to shared knowledge',
     'Set the expectation for the session. By the end, participants will practise searching, evaluating, reusing, improving and creating knowledge in ticket work',
   ],
-}, ...introduction, ...methodology, ...ticketScenes, ...reuseScenes, ...improveScenes, ...createScenes, ...articleScenes];
+}, ...introduction, ...methodology, ...ticketScenes, ...reuseScenes, ...improveScenes, ...createScenes, ...articleScenes, ...governance];

@@ -295,3 +295,11 @@ body:has(#kcs-course) { margin: 0; }
 @media (max-width: 640px) {
   #kcs-course .article-editor form { grid-template-columns: minmax(0, 1fr); }
 }
+#kcs-course .privacy-review { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-block: .75rem; }
+#kcs-course .privacy-review > div { border-inline-start: 3px solid var(--brand-red); padding-inline-start: .65rem; }
+#kcs-course .privacy-review p { margin-block: .2rem; }
+#kcs-course .check-row { display: flex; gap: .6rem; align-items: center; }
+#kcs-course .check-row input { width: 1.1rem; margin: 0; flex-shrink: 0; }
+@media (max-width: 640px) {
+  #kcs-course .privacy-review { grid-template-columns: 1fr; }
+}
