@@ -29,7 +29,7 @@ try {
 }
 
 const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel(storageKey) : null;
-const findScene = id => scenes.find(scene => scene.id === id);
+const findScene = id => scenes.find(scene => scene.id === (id === 'scene-05' ? 'scene-06' : id));
 let scene = findScene(location.hash.slice(1)) || findScene(state.scene) || scenes[0];
 let opener;
 
@@ -101,13 +101,13 @@ function render() {
   get('topic').textContent = scene.topic ?? '';
   get('topic').hidden = !scene.topic;
   get('intro').textContent = scene.intro ?? '';
-  get('intro').hidden = !scene.intro;
+  get('intro').hidden = !scene.intro || scene.component === 'behaviours';
   const visibleStep = ui.explore ? scene.steps.length : step();
   const renderer = scene.module === 6 && scene.slide >= 36 ? renderArticlePractice : moduleRenderers[scene.module];
   const visual = scene.component === 'network' ? renderNetwork(visibleStep) : renderer(scene, visibleStep, ui);
   get('visual').replaceChildren(visual);
   if (scene.slide === 45 && findScene('scene-46')) renderBreak();
-  get('position').textContent = `Scene ${scene.slide} of ${scenes.length}`;
+  get('position').textContent = `Scene ${number} of ${scenes.length}`;
   get('progress').max = scenes.length;
   get('progress').value = number;
   get('previous').hidden = number === 1 || paused();
@@ -141,7 +141,9 @@ function navigate(id, { historyMethod = 'pushState', focus = true, broadcast = t
   history[historyMethod](null, '', '#' + scene.id);
   get('announcement').textContent = '';
   render();
-  if (focus) get('headline').focus();
+  if (focus) get('headline').focus({ preventScroll: true });
+  if (document.fullscreenElement === root) root.scrollTop = 0;
+  else window.scrollTo(0, 0);
   save();
   if (broadcast) sync();
 }
@@ -355,10 +357,12 @@ async function fullscreen() {
 }
 
 document.addEventListener('fullscreenchange', () => {
-  get('fullscreen').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+  const target = document.fullscreenElement === root ? get('headline') : get('fullscreen');
+  target.focus({ preventScroll: true });
 });
 get('fullscreen').hidden = !document.fullscreenEnabled;
 get('fullscreen').addEventListener('click', fullscreen);
+get('exit-fullscreen').addEventListener('click', fullscreen);
 get('previous').addEventListener('click', () => move(-1));
 get('next').addEventListener('click', () => move(1));
 get('reveal').addEventListener('click', advance);
@@ -380,6 +384,10 @@ get('bookmark').addEventListener('click', () => {
 
 window.addEventListener('hashchange', () => navigate(location.hash.slice(1), { historyMethod: 'replaceState' }));
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && document.fullscreenElement === root && !panel.open) {
+    fullscreen();
+    return;
+  }
   if (panel.open || paused() && ['Home', 'End', 'm'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
       event.target instanceof HTMLElement && event.target.closest('input, select, textarea, [contenteditable]')) return;
   if (event.key === ' ' && event.target instanceof HTMLElement && event.target.closest('button, a, summary')) return;

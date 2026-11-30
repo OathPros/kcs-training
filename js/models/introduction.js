@@ -26,38 +26,6 @@ const block = (title, text) => {
   return section;
 };
 
-function classification(scene, ui) {
-  const view = element('section', undefined, { class: 'classification' });
-  const state = ui.activity();
-  const index = state.index ?? 0;
-  const [prompt, answer, reason] = scene.items[index];
-  const choice = state.choices?.[index];
-  view.append(element('p', `Statement ${index + 1} of ${scene.items.length}`), element('h2', prompt.replace(/\?$/, '')));
-  const buttons = element('div', undefined, { class: 'actions' });
-  scene.choices.forEach((label, value) => {
-    buttons.append(action(label, () => {
-      state.choices ??= {};
-      state.choices[index] = value;
-      ui.update(state, label);
-    }, { 'aria-pressed': String(choice === value) }));
-  });
-  view.append(buttons);
-  if (choice !== undefined && ui.canDebrief(state, index)) {
-    const feedback = element('p', scene.choices[answer] + ' / ' + reason, { class: 'feedback', role: 'status' });
-    view.append(feedback);
-  }
-  if (choice !== undefined && ui.explore && !ui.canDebrief(state, index)) {
-    view.append(action('Check answer', () => ui.revealDebrief(index), { class: 'primary' }));
-  }
-  if (ui.presenting) view.append(action('Reveal debrief', () => ui.revealDebrief(index)));
-  const navigation = element('div', undefined, { class: 'actions' });
-  if (index > 0) navigation.append(action('Previous statement', () => ui.update({ ...state, index: index - 1 }, '', true)));
-  if (index < scene.items.length - 1) navigation.append(action('Next statement', () => ui.update({ ...state, index: index + 1 }, '', true)));
-  navigation.append(action('Reset responses', () => ui.update({}, '', true)));
-  view.append(navigation);
-  return view;
-}
-
 export function renderIntroduction(scene, step, ui) {
   const view = element('div', undefined, { class: 'lesson ' + scene.component });
   switch (scene.component) {
@@ -86,8 +54,6 @@ export function renderIntroduction(scene, step, ui) {
     }
     case 'definition':
       return renderNetwork(step, 'definition');
-    case 'classification':
-      return classification(scene, ui);
     case 'benefits': {
       view.append(block('Shared knowledge'));
       const branches = element('div', undefined, { class: 'branches' });

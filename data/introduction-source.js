@@ -60,27 +60,6 @@ export const source = {
     ],
     "sourceSection": "- KCS stands for Knowledge-Centered Service in the widely adopted KCS v6 terminology.\n- A methodology for creating, maintaining and reusing knowledge.\n- Integrates knowledge management into everyday service delivery.\n- Captures knowledge as a by-product of solving problems.\n- Makes collective experience available to everyone.\n- Continuously improves knowledge through use.\n- Treats knowledge as a shared organizational asset.\n\n**Key message:** We solve the immediate issue while making it easier for the next person to solve a similar issue."
   },
-  "5": {
-    "sourceTitle": "What KCS is not",
-    "headline": "KCS is not a documentation project",
-    "durationMinutes": 2,
-    "objective": "Recognize what KCS is not.",
-    "details": [
-      "Not simply a new knowledge base.",
-      "Not a new tool alone.",
-      "Not a separate documentation project.",
-      "Not an activity reserved for subject matter experts.",
-      "Not something we only do when ticket volumes are low.",
-      "Not writing an article for every ticket.",
-      "Not copying ticket notes into a knowledge base.",
-      "Not producing articles just to meet numerical targets.",
-      "Not expecting every article to be perfect when first created."
-    ],
-    "facilitator": [
-      "Ask for quick group votes; emphasize no article-count target and no perfection requirement"
-    ],
-    "sourceSection": "- Not simply a new knowledge base.\n- Not a new tool alone.\n- Not a separate documentation project.\n- Not an activity reserved for subject matter experts.\n- Not something we only do when ticket volumes are low.\n- Not writing an article for every ticket.\n- Not copying ticket notes into a knowledge base.\n- Not producing articles just to meet numerical targets.\n- Not expecting every article to be perfect when first created."
-  },
   "6": {
     "sourceTitle": "Why we are adopting KCS",
     "headline": "Who benefits from shared knowledge",

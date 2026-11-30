@@ -27,9 +27,9 @@ test('Curriculum, storyboard and coverage map all scenes and preserve the schedu
   assert.equal(ledger.instructionMinutes + ledger.breakMinutes, ledger.totalMinutes);
   assert.equal(ledger.totalMinutes, 225);
   assert.match(storyboard, /Pause at Scene 45 after debrief/);
-  if (scenes.length === 64) {
-    assert.deepEqual(scenes.map(scene => scene.slide), ids);
-    assert.deepEqual(scenes.map(scene => scene.durationMinutes), ledger.scenes.map(scene => scene.durationMinutes));
+  {
+    assert.deepEqual(scenes.map(scene => scene.slide), ids.filter(id => id !== 5));
+    assert.deepEqual(scenes.map(scene => scene.durationMinutes), ledger.scenes.filter(scene => scene.slide !== 5).map(scene => scene.durationMinutes));
     assert.deepEqual(scenes.filter(scene => scene.liveDemo).map(scene => scene.slide), [15, 20, 23, 28, 44, 51, 52, 53, 54]);
   }
   for (const scene of scenes) {
@@ -69,6 +69,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
   await page.goto(url + '#scene-99');
   await page.getByRole('heading', { name: scenes[0].headline }).waitFor();
   assert.equal(new URL(page.url()).hash, '#scene-01');
+  assert.equal(await page.locator('.masthead').getByText('York University').count(), 0);
   assert.equal(await page.getByRole('button', { name: 'Next scene' }).count(), scenes.length > 1 ? 1 : 0);
   assert.equal(await page.getByText('Ready for reuse', { exact: true }).isVisible(), false);
   assert.equal(await page.getByText('Reuses article', { exact: true }).first().isVisible(), false);
@@ -97,7 +98,15 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
   await page.keyboard.press('Escape');
   if (await page.locator('#fullscreen').isVisible()) {
     await page.getByRole('button', { name: 'Full screen', exact: true }).click();
-    await page.getByRole('button', { name: 'Exit full screen' }).click();
+    assert.equal(await page.locator('.masthead').isVisible(), false);
+    assert.equal(await page.locator('.controls').isVisible(), false);
+    await page.keyboard.press('ArrowRight');
+    await page.getByRole('heading', { name: scenes[1].headline }).waitFor();
+    await page.keyboard.press('ArrowLeft');
+    await page.getByRole('heading', { name: scenes[0].headline }).waitFor();
+    await page.keyboard.press('f');
+    await page.getByRole('button', { name: 'Full screen', exact: true }).waitFor();
+    assert.equal(await page.locator('.controls').isVisible(), true);
   }
   for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 768], [768, 900], [390, 844], [320, 700]]) {
     await page.setViewportSize({ width, height });
@@ -152,31 +161,18 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     }
     await page.getByText('Agent reuses and improves the article').waitFor();
     await page.keyboard.press('ArrowRight');
-    await page.getByRole('button', { name: 'Not KCS', exact: true }).click();
-    assert.equal(await page.locator('.feedback').count(), 0);
-    await page.getByRole('button', { name: 'Explore', exact: true }).click();
-    await page.getByRole('button', { name: 'Check answer' }).click();
-    await page.getByText(/The tool supports KCS/).waitFor();
-    await page.getByRole('button', { name: 'Presentation', exact: true }).click();
-    assert.equal(await page.locator('.feedback').count(), 0);
-    const notes = await context.newPage();
-    await notes.goto(url + '?presenter=1#scene-05');
-    await notes.getByRole('button', { name: 'Reveal debrief' }).click();
-    await page.getByText(/The tool supports KCS/).waitFor();
-    await notes.close();
-    await page.getByRole('button', { name: 'Next statement' }).click();
-    await page.getByRole('heading', { name: 'Write an article for every ticket' }).waitFor();
-    await page.reload();
-    await page.getByRole('heading', { name: 'Write an article for every ticket' }).waitFor();
-    await page.getByRole('button', { name: 'Reset responses' }).click();
-    await page.getByRole('heading', { name: 'A new tool alone' }).waitFor();
-
-    await page.goto(url + '#scene-06');
+    assert.equal(new URL(page.url()).hash, '#scene-06');
+    assert.equal(await page.locator('#position').innerText(), 'Scene 5 of 63');
+    assert.equal(await page.locator('#headline').evaluate(node => getComputedStyle(node).outlineStyle), 'none');
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(new URL(page.url()).hash, '#scene-04');
+    await page.goto(url + '#scene-05');
+    await page.waitForURL('**/#scene-06');
     for (const label of ['Show agents', 'Show requestors', 'Show organization']) {
       await page.getByRole('button', { name: label, exact: true }).click();
     }
     let benefits = 0;
-    for (const [label] of scenes[5].stakeholders) {
+    for (const [label] of scenes.find(scene => scene.id === 'scene-06').stakeholders) {
       await page.getByRole('button', { name: new RegExp('^' + label) }).click();
       benefits += await page.locator('#panel-content li').count();
       await page.keyboard.press('Escape');
@@ -195,7 +191,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     await page.getByRole('button', { name: 'Explore', exact: true }).click();
     for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 768], [390, 844]]) {
       await page.setViewportSize({ width, height });
-      for (const scene of scenes.slice(1, 8)) {
+      for (const scene of scenes.filter(scene => scene.slide > 1 && scene.slide <= 8)) {
         await page.goto(url + '#' + scene.id);
         await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
@@ -209,7 +205,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     await page.keyboard.press('Home');
     await page.getByRole('heading', { name: scenes[0].headline }).waitFor();
   }
-  for (const scene of scenes.slice(8, 13)) {
+  for (const scene of scenes.filter(scene => scene.slide > 8 && scene.slide <= 13)) {
     await page.goto(url + '#' + scene.id);
     await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
     const targets = {
@@ -219,6 +215,17 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
       'scene-12': scene.behaviours?.map(([name]) => name),
       'scene-13': ['Original article', 'First reuse', 'Clarified article', 'Future reuse'],
     };
+    if (scene.id === 'scene-12') {
+      await page.getByText('Requestor report', { exact: true }).waitFor();
+      if (process.env.KCS_SCREENSHOTS) {
+        await page.setViewportSize({ width: 1920, height: 1080 });
+        await page.keyboard.press('f');
+        await page.locator('#exit-fullscreen').waitFor();
+        await page.getByRole('button', { name: 'Sufficient to solve', exact: true }).click();
+        await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, 'scene-12-fullscreen.png') });
+        await page.keyboard.press('f');
+      }
+    }
     for (const label of targets[scene.id]) {
       await page.locator('#visual').getByRole('button', { name: label, exact: true }).click();
       await page.getByRole('region', { name: 'Selection details' }).waitFor();
@@ -271,7 +278,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     await page.keyboard.press('Escape');
     for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 768], [390, 844]]) {
       await page.setViewportSize({ width, height });
-      for (const scene of scenes.slice(13, 17)) {
+      for (const scene of scenes.filter(scene => scene.slide > 13 && scene.slide <= 17)) {
         await page.goto(url + '#' + scene.id);
         await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
@@ -344,7 +351,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     assert.equal(await page.getByRole('textbox', { name: 'Why this article applies' }).inputValue(), '');
     for (const [width, height] of [[1366, 768], [390, 844]]) {
       await page.setViewportSize({ width, height });
-      for (const scene of scenes.slice(17, 24)) {
+      for (const scene of scenes.filter(scene => scene.slide > 17 && scene.slide <= 24)) {
         await page.goto(url + '#' + scene.id);
         await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
@@ -415,7 +422,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     assert.equal(await page.getByRole('heading', { name: 'Debrief', exact: true }).count(), 0);
     for (const [width, height] of [[1366, 768], [390, 844]]) {
       await page.setViewportSize({ width, height });
-      for (const scene of scenes.slice(24, 29)) {
+      for (const scene of scenes.filter(scene => scene.slide > 24 && scene.slide <= 29)) {
         await page.goto(url + '#' + scene.id);
         await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
@@ -463,7 +470,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     }
     for (const [width, height] of [[1366, 768], [390, 844]]) {
       await page.setViewportSize({ width, height });
-      for (const scene of scenes.slice(29, 35)) {
+      for (const scene of scenes.filter(scene => scene.slide > 29 && scene.slide <= 35)) {
         await page.goto(url + '#' + scene.id);
         await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
@@ -542,7 +549,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     assert.equal(await page.getByText('Linked to C-T01', { exact: true }).count(), 0);
     for (const [width, height] of [[1366, 768], [390, 844]]) {
       await page.setViewportSize({ width, height });
-      for (const scene of scenes.slice(35, 45)) {
+      for (const scene of scenes.filter(scene => scene.slide > 35 && scene.slide <= 45)) {
         await page.goto(url + '#' + scene.id);
         await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
@@ -604,7 +611,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     assert.equal(await page.locator('#visual input:checked').count(), 0);
     for (const [width, height] of [[1366, 768], [390, 844]]) {
       await page.setViewportSize({ width, height });
-      for (const scene of scenes.slice(45, 50)) {
+      for (const scene of scenes.filter(scene => scene.slide > 45 && scene.slide <= 50)) {
         await page.goto(url + '#' + scene.id);
         await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
@@ -749,7 +756,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     await assessmentPresenter.close();
     for (const [width, height] of [[1366, 768], [390, 844]]) {
       await page.setViewportSize({ width, height });
-      for (const scene of scenes.slice(50, 57)) {
+      for (const scene of scenes.filter(scene => scene.slide > 50 && scene.slide <= 57)) {
         await page.goto(url + '#' + scene.id);
         await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
@@ -821,7 +828,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     await page.keyboard.press('Escape');
     for (const [width, height] of [[1366, 768], [390, 844]]) {
       await page.setViewportSize({ width, height });
-      for (const scene of scenes.slice(57, 64)) {
+      for (const scene of scenes.filter(scene => scene.slide > 57 && scene.slide <= 64)) {
         await page.goto(url + '#' + scene.id);
         await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
@@ -831,7 +838,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
       }
     }
   }
-  if (scenes.length === 64) {
+  if (scenes.length === 63) {
     await page.getByRole('button', { name: 'Presentation', exact: true }).click();
     const widths = [[1920, 1080], [1440, 900], [1366, 768], [390, 844]];
     for (const [width, height] of widths) {
@@ -851,7 +858,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
       }
     }
     await page.setViewportSize({ width: 1366, height: 768 });
-    for (const slide of [1, 5, 10, 15, 19, 24, 26, 35, 45, 49, 57, 62, 63, 64]) {
+    for (const slide of [1, 12, 10, 15, 19, 24, 26, 35, 45, 49, 57, 62, 63, 64]) {
       await page.goto(url + '#scene-' + String(slide).padStart(2, '0'));
       if (!await page.evaluate(() => Boolean(window.axe))) {
         await page.addScriptTag({ path: resolve('node_modules/axe-core/axe.min.js') });

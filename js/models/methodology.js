@@ -81,9 +81,18 @@ export function renderMethodology(scene, step, ui) {
   }
   if (scene.component === 'behaviours') {
     const current = selection ?? 0;
-    const index = element('div', undefined, { class: 'lesson-index' });
+    const index = element('nav', undefined, { class: 'behaviour-index', 'aria-label': 'KCS behaviours' });
     scene.behaviours.forEach(([label], i) => index.append(select(ui, i, current, label)));
-    view.append(index, explanation(...scene.behaviours[current]));
+    const example = element('div', undefined, { class: 'behaviour-example' });
+    const report = element('figure', undefined, { class: 'requestor-report' });
+    report.append(element('figcaption', 'Requestor report'), element('blockquote', scene.intro));
+    const [label, guidance, application] = scene.behaviours[current];
+    const detail = explanation(label, guidance);
+    const workedExample = element('div', undefined, { class: 'behaviour-application' });
+    workedExample.append(element('h3', 'On this ticket'), element('p', application));
+    detail.append(workedExample);
+    example.append(report, detail);
+    view.append(index, example);
     return view;
   }
   const current = Math.min(selection ?? step, step);

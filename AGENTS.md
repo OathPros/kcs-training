@@ -17,7 +17,7 @@ Read README.md and every document in docs/ in full, including all 64 scene speci
 
 ## Non-negotiable rules
 
-- All 64 scenes and nine modules are required. Build polished, complete scenes in curriculum order. Never publish unfinished scenes, inert controls, placeholders or fake functionality.
+- Deliver the 63 published scenes across nine modules. Scene 05 was retired at the owner’s direction. Keep its source record for history and preserve the URLs of the remaining scenes. Build polished, complete scenes in curriculum order. Never publish unfinished scenes, inert controls, placeholders or fake functionality.
 - Use CIO colours, Canadian English, short effective headings without terminal punctuation, no em dashes, generic AI copy, card soup, unnecessary chrome, truncation or clipping.
 - Use complete fictional training fixtures with one persistent Training workspace label. Never connect to Halo, write production records, invent York policies or recreate the real Halo interface. Live demonstration scenes show a clear instructional objective, concise observation cues, presenter-only run sheet, and pause/resume controls. The instructor switches to Halo independently.
 - Teach generic KCS principles, article anatomy, permissions and lifecycle through complete examples; local procedures and configurations are discussed live. No missing-input notices, empty local configuration controls or institutional evidence gates. Never represent a simulated action as a real technical resolution.
@@ -34,4 +34,4 @@ Avoid repeated full-repo planning and expensive repeated redesigns. Reuse compon
 
 ## Completion
 
-Software completion means all 64 scenes, nine modules, resources, simulations, presenter controls and required tests are verified. The instructor's live Halo demonstration and teaching rehearsal are separate human delivery responsibilities, not software blockers. Partial preview deployment requires a functioning subset, accurate navigation and passed checkpoint checks. Report completed, tested, remotely saved, deployed and remaining work separately with real evidence. Never invent results.
+Software completion means all 63 published scenes, nine modules, resources, simulations, presenter controls and required tests are verified. The instructor's live Halo demonstration and teaching rehearsal are separate human delivery responsibilities, not software blockers. Partial preview deployment requires a functioning subset, accurate navigation and passed checkpoint checks. Report completed, tested, remotely saved, deployed and remaining work separately with real evidence. Never invent results.

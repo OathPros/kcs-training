@@ -54,17 +54,6 @@ export const introduction = [
       { control: 'Reuse and improve', announcement: 'An agent uses the article on a future ticket and improves it' },
     ],
   }),
-  lesson(5, {
-    component: 'classification',
-    choices: ['KCS', 'Not KCS'],
-    items: [
-      ['A new tool alone?', 1, 'The tool supports KCS. Search, reuse, improvement and capture are changes in how we work'],
-      ['Write an article for every ticket?', 1, 'Create only when a reusable gap remains. Reusing or improving an existing article often adds more value'],
-      ['Only when there is spare time?', 1, 'Capture what you learn while working the ticket, when the context is still clear'],
-      ['Knowledge work during resolution?', 0, 'Knowledge belongs in the resolution process. Search early, review what you reuse and capture what others can use'],
-    ],
-    steps: [],
-  }),
   lesson(6, {
     component: 'benefits',
     stakeholders: [

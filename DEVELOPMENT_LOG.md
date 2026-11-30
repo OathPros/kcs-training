@@ -81,3 +81,10 @@
 - Confirmed Actions run 46428037732 deployed the 64-scene checkpoint, and matched its live registry to commit edc5aea. Checked the four external methodology links and confirmed the live Pages artifact excludes the coverage ledger
 - Exercised all three assessment submissions, full scene 53 save and close, resolving-team record association, and the four-viewport presentation sweep. Corrected early reveals and search button contrast. Added automated accessibility checks and recorded Cloud, browser and print evidence in reports
 - Next action: confirm this integration commit deploys, then use the private presenter window to rehearse live Halo delivery
+
+## Presentation UI revision
+
+- Removed the masthead identity and retired scene 05. Progress counts the 63 published scenes, and old scene 05 links open scene 06.
+- Removed programmatic heading outlines, retained neutral focus indicators on controls and hid navigation menus in fullscreen. Widened and top-aligned the presentation canvas and rebuilt scene 12 around the requestor report and applied examples.
+- Cloud Chromium passed the staged suite, including arrow navigation, fullscreen controls, redirect, all seven behaviour selections, viewport coverage and representative accessibility checks.
+- Next action: confirm the GitHub Pages run and compare the published UI files with this commit.

@@ -1,6 +1,6 @@
 # KCS interactive learning course
 
-Codex development package for a complete instructor-led and independent-learning browser application. Nine modules, 64 scenes and a 225-minute delivery schedule including a ten-minute break. The curriculum teaches KCS through practical ticket work, not certification preparation.
+Codex development package for a complete instructor-led and independent-learning browser application. The published course has nine modules and 63 scenes, with 223 minutes including a ten-minute break. The archived source retains its 64-scene, 225-minute schedule. The curriculum teaches KCS through practical ticket work, not certification preparation.
 
 ## Start here
 
