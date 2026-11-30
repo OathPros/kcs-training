@@ -18,6 +18,8 @@ files=(
   data/ticket-scenes.js
   data/ticket-source.js
   data/workflow.js
+  data/reuse.js
+  data/reuse-source.js
   js/app.js
   js/elements.js
   js/models/network.js
@@ -25,6 +27,8 @@ files=(
   js/models/methodology.js
   js/models/tickets.js
   js/models/workspace.js
+  js/models/search.js
+  js/models/reuse.js
 )
 for file in "${files[@]}"; do
   install -Dm644 "$file" "$target/$file"

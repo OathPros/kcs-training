@@ -19,7 +19,7 @@ export function workflowDiagram(step, select) {
   return flow;
 }
 
-function briefing(scene, ui) {
+export function demoBriefing(scene, ui) {
   const view = element('section', undefined, { class: 'demo-brief' });
   view.append(element('h2', 'What to observe'), list(scene.observations));
   const paused = ui.activity().paused;
@@ -38,7 +38,7 @@ export function renderTicketScene(scene, step, ui) {
   if (scene.component === 'workflow') {
     view.append(workflowDiagram(step, (label, text) => ui.panel(label, [element('p', text)])));
   } else if (scene.component === 'orientation') {
-    view.append(ui.explore && !state.paused ? renderWorkspace(ui) : briefing(scene, ui));
+    view.append(ui.explore && !state.paused ? renderWorkspace(ui) : demoBriefing(scene, ui));
   } else if (scene.component === 'issue-context') {
     view.append(element('blockquote', 'VPN not working'));
     if (step >= 3) view.append(element('blockquote', originalContext));

@@ -4,6 +4,7 @@ import { renderNetwork } from './models/network.js';
 import { comparisonTable, renderIntroduction } from './models/introduction.js';
 import { renderMethodology } from "./models/methodology.js";
 import { renderTicketScene, workflowDiagram } from "./models/tickets.js";
+import { renderReuse } from "./models/reuse.js";
 
 const root = document.querySelector('#kcs-course');
 const get = id => root.querySelector('#' + id);
@@ -48,6 +49,10 @@ const ui = {
   get presenting() { return presenter; },
   panel: showPanel,
   activity: () => structuredClone(state.activities[scene.id] ?? {}),
+  keep(activity) {
+    state.activities[scene.id] = activity;
+    save();
+  },
   update(activity, announcement, focusHeading = false) {
     const index = [...get('visual').querySelectorAll('button')].indexOf(document.activeElement);
     state.activities[scene.id] = activity;
@@ -87,14 +92,14 @@ function render() {
   get('intro').textContent = scene.intro ?? '';
   get('intro').hidden = !scene.intro;
   const visibleStep = ui.explore ? scene.steps.length : step();
-  get('visual').replaceChildren(scene.component === 'network' ? renderNetwork(visibleStep) : scene.module === 1 ? renderIntroduction(scene, visibleStep, ui) : scene.module === 2 ? renderMethodology(scene, visibleStep, ui) : renderTicketScene(scene, visibleStep, ui));
+  get('visual').replaceChildren(scene.component === 'network' ? renderNetwork(visibleStep) : scene.module === 1 ? renderIntroduction(scene, visibleStep, ui) : scene.module === 2 ? renderMethodology(scene, visibleStep, ui) : scene.module === 3 ? renderTicketScene(scene, visibleStep, ui) : renderReuse(scene, visibleStep, ui));
   get('position').textContent = `Scene ${scene.slide} of ${scenes.length}`;
   get('progress').max = scenes.length;
   get('progress').value = number;
   get('previous').hidden = number === 1 || paused();
   get('next').hidden = number === scenes.length || paused();
   get('overview').disabled = Boolean(paused());
-  get('reveal').hidden = ui.explore || step() === scene.steps.length;
+  get('reveal').hidden = ui.explore || paused() || step() === scene.steps.length;
   get('reveal').textContent = scene.steps[step()]?.control ?? '';
   get('bookmark').setAttribute('aria-pressed', String(state.bookmarks.includes(scene.id)));
   get('mode').textContent = state.mode === 'explore' ? 'Presentation' : 'Explore';
@@ -118,6 +123,7 @@ function move(delta) {
 }
 
 function advance() {
+  if (paused()) return;
   if (state.mode === 'explore' && !presenter) {
     move(1);
     return;

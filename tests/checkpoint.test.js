@@ -275,5 +275,77 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
       }
     }
   }
+  if (scenes.some(scene => scene.id === 'scene-24')) {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(url + '#scene-18');
+    await page.getByText('VPN Windows 11 saved credentials', { exact: true }).waitFor();
+    await page.goto(url + '#scene-19');
+    await page.getByRole('button', { name: 'sleep', exact: true }).click();
+    await page.getByRole('button', { name: /VPN disconnects after device sleeps/ }).waitFor();
+    assert.equal(await page.getByRole('button', { name: /Set up VPN on a new device/ }).count(), 0);
+    await page.getByRole('searchbox', { name: 'Search knowledge' }).fill('missing-word');
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
+    await page.getByText(/No results/).waitFor();
+    await page.getByRole('button', { name: 'Reset search' }).click();
+    await page.getByRole('combobox', { name: 'Environment' }).selectOption('Windows 11');
+    assert.equal(await page.getByRole('button', { name: /Set up VPN on a new device/ }).count(), 0);
+
+    await page.getByRole('button', { name: 'Presentation', exact: true }).click();
+    await page.goto(url + '#scene-20');
+    await page.getByRole('button', { name: 'Show before and after' }).click();
+    await page.getByRole('button', { name: 'Pause for live demonstration' }).click();
+    await page.reload();
+    await page.getByRole('button', { name: 'Resume course' }).click();
+    await page.getByText('VPN not working → VPN disconnects after password change', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Explore', exact: true }).click();
+
+    await page.goto(url + '#scene-21');
+    await page.getByRole('button', { name: 'Evaluate V2' }).click();
+    await page.getByRole('button', { name: 'Review applicability' }).click();
+    await page.getByText(/higher-ranked setup article does not apply/).waitFor();
+    await page.getByRole('button', { name: 'Evaluate V1' }).click();
+    await page.getByRole('button', { name: 'Review applicability' }).click();
+    await page.getByText(/exact approved procedure is still required/).waitFor();
+    await page.goto(url + '#scene-22');
+    await page.getByRole('button', { name: 'Not resolved', exact: true }).click();
+    await page.getByText(/Keep the ticket open/).waitFor();
+    await page.getByRole('button', { name: 'Resolved', exact: true }).click();
+    await page.getByText(/record the contribution/).waitFor();
+    await page.goto(url + '#scene-23');
+    await page.getByRole('button', { name: 'Remove V2 link' }).click();
+    await page.getByRole('button', { name: 'View V1' }).click();
+    await page.getByText('No articles linked').waitFor();
+    await page.getByRole('button', { name: 'Link article' }).click();
+    await page.reload();
+    await page.getByRole('button', { name: 'Remove V1 link' }).waitFor();
+    await page.goto(url + '#scene-24');
+    await page.getByRole('searchbox', { name: 'Search knowledge' }).fill('report viewer access not assigned');
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
+    await page.getByRole('button', { name: /Reporting Portal sign-in fails/ }).click();
+    await page.getByRole('textbox', { name: 'Why this article applies' }).fill('Sign-in was successful and viewer access was not assigned');
+    await page.getByRole('textbox', { name: 'Resolution and verification' }).fill('Follow the approved access route and verify the report opens');
+    await page.getByRole('button', { name: 'Verify simulated outcome' }).click();
+    await page.getByText(/The issue remains open/).waitFor();
+    await page.getByRole('button', { name: /Reporting Portal shows/ }).click();
+    await page.getByRole('button', { name: 'Verify simulated outcome' }).click();
+    await page.getByText(/Access authorized and restored/).waitFor();
+    await page.getByRole('button', { name: 'Link article' }).click();
+    await page.getByRole('button', { name: 'Submit', exact: true }).click();
+    await page.getByRole('button', { name: 'Review attempt' }).click();
+    await page.getByText(/A1 matches because/).waitFor();
+    await page.getByRole('button', { name: 'Reset exercise' }).click();
+    assert.equal(await page.getByRole('textbox', { name: 'Why this article applies' }).inputValue(), '');
+    for (const [width, height] of [[1366, 768], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      for (const scene of scenes.slice(17, 24)) {
+        await page.goto(url + '#' + scene.id);
+        await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
+        if (process.env.KCS_SCREENSHOTS) {
+          await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `${scene.id}-${width}.png`), fullPage: true });
+        }
+      }
+    }
+  }
   assert.deepEqual(errors, []);
 });

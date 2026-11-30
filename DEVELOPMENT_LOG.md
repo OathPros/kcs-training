@@ -27,3 +27,10 @@
 - Both staged Cloud tests passed. Verified scene 15 pause recovery after refresh, article navigation in Explore, scene 17 classifications and source table, and standard viewport sizes. Fixed layout overflow at 1366×768 in scene 17
 - GitHub Actions run 46424497007 verified and deployed Module 2
 - Next action: extend the generic workspace with deterministic article search and filtering for scenes 18–21, then add applicability, confirmation, linking and the fixture A exercise in scenes 22–24
+
+## Module 4 checkpoint
+
+- Completed scenes 18–24 with VPN search and environment filtering, two live walkthrough cues, applicability and outcome branches, correction of a mistaken link, and the fixture A search, reuse and link exercise
+- Both staged Cloud tests passed, including failed search, wrong match, pause across refresh, link persistence and successful exercise submission and reset. Checked horizontal layout at desktop and mobile widths
+- GitHub Actions run 46424913353 verified and deployed Module 3
+- Next action: build scenes 25–29 from fixture B, starting with review lenses and the confidence and permission gates, then add revision and feedback workflows

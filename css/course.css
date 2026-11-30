@@ -238,3 +238,25 @@ body:has(#kcs-course) { margin: 0; }
   #kcs-course .extract-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   #kcs-course .extract-list > div { display: grid; grid-template-rows: auto 1fr auto auto; align-items: start; }
 }
+
+#kcs-course .reuse-model { margin-block-start: clamp(1rem, 2.5vh, 2rem); }
+#kcs-course .search-sequence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+#kcs-course .search-sequence li { border-inline-start: 3px solid var(--brand-red); padding-inline-start: .75rem; }
+#kcs-course .search-sequence strong { font-size: 1.25rem; }
+#kcs-course .search-sequence code { display: block; padding: .55rem; background: var(--soft-grey); }
+#kcs-course .search-pair { font-weight: 650; }
+#kcs-course .search-workspace-panel form :is(label, input, select, textarea) { display: block; width: 100%; font: inherit; }
+#kcs-course .search-workspace-panel form :is(input, select, textarea) {
+  border: 1px solid var(--muted); margin: .2rem 0 .45rem; padding: .35rem; min-height: 44px;
+}
+#kcs-course .search-workspace-panel section button span { display: block; color: var(--muted); font-size: .875rem; font-weight: 400; }
+#kcs-course .search-workspace-panel button[aria-pressed="true"], #kcs-course .reuse-model button[aria-pressed="true"] {
+  background: var(--soft-red); border-color: var(--red-accessible);
+}
+#kcs-course .article-reader dt { font-weight: 650; }
+#kcs-course .article-reader dd { margin: 0 0 .5rem; }
+#kcs-course .reuse-model .safety-note { background: var(--soft-red); border-inline-start: 3px solid var(--red-accessible); padding: .75rem; }
+#kcs-course .reuse-exercise-form { margin-top: .75rem; max-width: 48rem; }
+@media (max-width: 640px) {
+  #kcs-course .search-sequence { grid-template-columns: 1fr; }
+}

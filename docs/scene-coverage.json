@@ -271,8 +271,10 @@
       "durationMinutes": 3,
       "objective": "Recognize when to search and re-search.",
       "acceptance": "Three searches appear in context, not three arbitrary repeated searches.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Three contextual search queries. Both staged tests passed and horizontal overflow checks passed at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -284,8 +286,10 @@
       "durationMinutes": 4,
       "objective": "Construct and refine useful search terms.",
       "acceptance": "Query and filter changes actually update results; empty search state and reset work; relevance remains a learner decision.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Search samples, no results, filter and reset. Both staged tests passed and horizontal overflow checks passed at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -297,8 +301,10 @@
       "durationMinutes": 5,
       "objective": "Perform search and refine results in the actual tool.",
       "acceptance": "Notes contain all steps and fallback; no unverified search behavior described as live; resume returns here.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Refined query survives live pause and resume. Both staged tests passed and horizontal overflow checks passed at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -310,8 +316,10 @@
       "durationMinutes": 4,
       "objective": "Evaluate relevance rather than trusting result rank.",
       "acceptance": "Correct choice justified by matching conditions, not ordering; safety caveat stays visible.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: V2 mismatch and V1 applicability and prerequisite. Both staged tests passed and horizontal overflow checks passed at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -323,8 +331,10 @@
       "durationMinutes": 3,
       "objective": "Apply applicable knowledge and verify outcome.",
       "acceptance": "Failure never closes ticket or implies successful resolution; share and link remain distinct.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Confirmed versus unresolved outcomes. Both staged tests passed and horizontal overflow checks passed at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -336,8 +346,10 @@
       "durationMinutes": 3,
       "objective": "Link knowledge that contributed to resolution.",
       "acceptance": "Link list changes and persists on save; viewing/sharing do not implicitly link in generic simulation; if production differs, explain approved behavior in demo.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Viewing does not link; corrected association persists. Both staged tests passed and horizontal overflow checks passed at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -349,8 +361,10 @@
       "durationMinutes": 3,
       "objective": "Search, evaluate, reuse and link the correct article.",
       "acceptance": "Submission records query, selection, reasoning, resolution and association; A1 with relevant evidence passes; no answer before reveal.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Incorrect selection leaves issue open; complete search, verification, link, submission, debrief and reset path. Both staged tests passed and horizontal overflow checks passed at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
