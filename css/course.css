@@ -146,3 +146,57 @@ body:has(#kcs-course) { margin: 0; }
   #kcs-course .benefits .branches { grid-template-columns: 1fr; }
   #kcs-course .role-centre, #kcs-course .roles section:not(.role-boundary) { grid-column: auto; grid-row: auto; }
 }
+
+#kcs-course .methodology { display: grid; gap: .75rem; }
+#kcs-course .methodology button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
+#kcs-course .dark .methodology button:hover { background: var(--body); }
+#kcs-course .radial {
+  display: grid; grid-template: repeat(3, minmax(3.5rem, auto)) / repeat(3, minmax(0, 1fr));
+  position: relative; isolation: isolate; align-items: center; gap: .3rem;
+  width: min(36rem, 100%); margin-inline: auto;
+}
+#kcs-course .radial svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+#kcs-course .radial path { stroke: var(--muted); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 3 4; }
+#kcs-course .radial path.active { stroke: #ff99a9; stroke-dasharray: none; stroke-width: 3; }
+#kcs-course .radial button { background: var(--soft-grey); }
+#kcs-course .dark .radial button { color: var(--white); background: var(--body); }
+#kcs-course .dark .radial .capture { background: var(--capture); }
+#kcs-course .dark .radial .structure { background: var(--structure); }
+#kcs-course .dark .radial .reuse { background: var(--reuse); }
+#kcs-course .dark .radial .improve { background: var(--improve); }
+#kcs-course .spoke-0 { grid-area: 1 / 2; }
+#kcs-course .spoke-1 { grid-area: 2 / 3; }
+#kcs-course .spoke-2 { grid-area: 3 / 2; }
+#kcs-course .spoke-3 { grid-area: 2 / 1; }
+#kcs-course .radial-centre { grid-area: 2 / 2; text-align: center; background: var(--white); padding: .45rem; }
+#kcs-course .dark .radial-centre { background: var(--charcoal); }
+#kcs-course .model-detail { border-inline-start: 3px solid var(--brand-red); padding-inline-start: 1rem; }
+#kcs-course .model-detail h2 { font-size: clamp(1.2rem, 2vw, 1.9rem); margin: 0; }
+#kcs-course .model-detail p { margin: .35rem 0 0; }
+#kcs-course .evolve-loop, #kcs-course .solve-loop { border: 1px solid var(--muted); padding: .5rem; }
+#kcs-course .solve-loop { border-color: #ff99a9; }
+#kcs-course .evolve-loop p { margin: 0 .65rem .45rem; }
+#kcs-course .lesson-index { display: flex; flex-wrap: wrap; gap: .35rem; align-items: start; }
+#kcs-course .lesson-index button { border: 1px solid var(--structural-grey); text-align: start; }
+#kcs-course .behaviours { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+#kcs-course .behaviours .lesson-index { display: grid; }
+@media (max-width: 640px) {
+  #kcs-course .behaviours { grid-template-columns: 1fr; }
+  #kcs-course .radial button { padding-inline: .2rem; }
+}
+#kcs-course .double-loop {
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+}
+#kcs-course .double-loop > .evolve-loop { grid-row: span 2; }
+#kcs-course .double-loop > button { justify-self: start; }
+#kcs-course .behaviours .lesson-index button { min-height: 44px; }
+@media (max-width: 760px) {
+  #kcs-course .double-loop { grid-template-columns: 1fr; }
+  #kcs-course .double-loop > .evolve-loop { grid-row: auto; }
+}
+#kcs-course .methodology { margin-block-start: clamp(1rem, 2.5vh, 2rem); }
+#kcs-course .behaviours .lesson-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 480px) {
+  #kcs-course .behaviours .lesson-index { grid-template-columns: 1fr; }
+}

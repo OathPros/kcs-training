@@ -136,8 +136,10 @@
       "durationMinutes": 3,
       "objective": "Explain the four KCS principles and their effect on work.",
       "acceptance": "Each principle has a correct definition and example; trust is not unrestricted access.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: exercised every selectable item and verified selection details at the staged repository subpath. Checked 1920×1080, 1440×900, 1366×768 and 390×844 layouts."
+      ],
       "issues": []
     },
     {
@@ -149,8 +151,10 @@
       "durationMinutes": 4,
       "objective": "Distinguish Solve Loop from Evolve Loop and see their relationship.",
       "acceptance": "Both loops and feedback remain understandable with motion off; four practices are not a prescribed sequence.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: exercised every selectable item and verified selection details at the staged repository subpath. Checked 1920×1080, 1440×900, 1366×768 and 390×844 layouts."
+      ],
       "issues": []
     },
     {
@@ -162,8 +166,10 @@
       "durationMinutes": 3,
       "objective": "Understand Capture, Structure, Reuse and Improve as interrelated practices.",
       "acceptance": "All four controls update text and focus state; default Reuse; no automatic linear progression.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: exercised every selectable item and verified selection details at the staged repository subpath. Checked 1920×1080, 1440×900, 1366×768 and 390×844 layouts."
+      ],
       "issues": []
     },
     {
@@ -175,8 +181,10 @@
       "durationMinutes": 3,
       "objective": "Recall seven behaviours and apply them to everyday tasks.",
       "acceptance": "Seven distinct behaviours and examples are present; no unsupported action is implied.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: exercised every selectable item and verified selection details at the staged repository subpath. Checked 1920×1080, 1440×900, 1366×768 and 390×844 layouts."
+      ],
       "issues": []
     },
     {
@@ -188,8 +196,10 @@
       "durationMinutes": 2,
       "objective": "Move from individual expertise to collective problem solving.",
       "acceptance": "Article improvement is qualitative, no fake measures; all mindset points accessible.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: exercised every selectable item and verified selection details at the staged repository subpath. Checked 1920×1080, 1440×900, 1366×768 and 390×844 layouts."
+      ],
       "issues": []
     },
     {

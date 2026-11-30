@@ -2,6 +2,7 @@ import { scenes } from '../data/course.js';
 import { element, list } from './elements.js';
 import { renderNetwork } from './models/network.js';
 import { comparisonTable, renderIntroduction } from './models/introduction.js';
+import { renderMethodology } from "./models/methodology.js";
 
 const root = document.querySelector('#kcs-course');
 const get = id => root.querySelector('#' + id);
@@ -81,7 +82,7 @@ function render() {
   get('intro').textContent = scene.intro ?? '';
   get('intro').hidden = !scene.intro;
   const visibleStep = ui.explore ? scene.steps.length : step();
-  get('visual').replaceChildren(scene.component === 'network' ? renderNetwork(visibleStep) : renderIntroduction(scene, visibleStep, ui));
+  get('visual').replaceChildren(scene.component === 'network' ? renderNetwork(visibleStep) : scene.module === 1 ? renderIntroduction(scene, visibleStep, ui) : renderMethodology(scene, visibleStep, ui));
   get('position').textContent = `Scene ${scene.slide} of ${scenes.length}`;
   get('progress').max = scenes.length;
   get('progress').value = number;
@@ -149,9 +150,10 @@ function sourceDetails() {
   if (!scene.sourceSection) return [list(scene.details)];
   const content = [];
   let items = [];
-  for (const line of scene.sourceSection.split('\n')) {
+  const section = scene.sourceSection.replace(/```mermaid[\s\S]*?```\n*/g, '');
+  for (const line of section.split('\n')) {
     if (line.startsWith('- ')) {
-      items.push(line.slice(2));
+      items.push(line.slice(2).replaceAll('**', ''));
       continue;
     }
     if (items.length) content.push(list(items));

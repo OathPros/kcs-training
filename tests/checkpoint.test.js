@@ -202,5 +202,28 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     await page.keyboard.press('Home');
     await page.getByRole('heading', { name: scenes[0].headline }).waitFor();
   }
+  for (const scene of scenes.slice(8, 13)) {
+    await page.goto(url + '#' + scene.id);
+    await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
+    const targets = {
+      'scene-09': ['Abundance', 'Create value', 'Demand driven', 'Trust'],
+      'scene-10': ['Solve Loop', 'Capture', 'Structure', 'Reuse', 'Improve', 'Shared knowledge', 'Evolve Loop', 'Feedback'],
+      'scene-11': ['Capture', 'Structure', 'Reuse', 'Improve'],
+      'scene-12': scene.behaviours?.map(([name]) => name),
+      'scene-13': ['Original article', 'First reuse', 'Clarified article', 'Future reuse'],
+    };
+    for (const label of targets[scene.id]) {
+      await page.locator('#visual').getByRole('button', { name: label, exact: true }).click();
+      await page.getByRole('region', { name: 'Selection details' }).waitFor();
+    }
+    for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 768], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
+      if (width >= 1366) assert.equal(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight), false, scene.id + ' projector overflow');
+      if (process.env.KCS_SCREENSHOTS && [1366, 390].includes(width)) {
+        await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `${scene.id}-${width}.png`), fullPage: true });
+      }
+    }
+  }
   assert.deepEqual(errors, []);
 });

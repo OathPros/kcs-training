@@ -13,3 +13,10 @@
 - Cloud Chromium verified both staged tests and reopened source details. Module 1 passed projector and narrow layout checks after correcting an oversized inner grid track in the network model
 - Initial GitHub validation stopped at browser installation on Ubuntu 26.04. Pinned validation to Ubuntu 24.04 in c4823f5
 - Next action: implement scene 09's selectable principles and the reusable Double Loop model for scenes 10–12, then complete scene 13 and verify Module 2
+
+## Module 2 checkpoint
+
+- Completed scenes 09–13 with selectable principles, nested Solve and Evolve Loops, four practice spokes, seven behaviours and an article revision example
+- Both Cloud tests passed against the Pages artifact. Tested all Module 2 selections and standard viewport sizes. Corrected projector overflow on scene 10 and reviewed the resulting layout
+- GitHub Actions run 46424050704 verified and deployed Module 1. The live site served the Module 1 scene registry under /kcs-training/
+- Next action: build the recurring ticket workflow in scene 14, live Halo handoff in scene 15 and issue-context comparison and classification in scenes 16–17
