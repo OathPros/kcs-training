@@ -61,7 +61,7 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
   page.on('pageerror', error => errors.push(error.message));
   const url = `http://127.0.0.1:${server.address().port}/kcs-training/`;
   await context.route('**/*', route => route.request().url().startsWith(url) ? route.continue() : route.abort());
-  await page.goto(url + '#scene-64');
+  await page.goto(url + '#scene-99');
   await page.getByRole('heading', { name: scenes[0].headline }).waitFor();
   assert.equal(new URL(page.url()).hash, '#scene-01');
   assert.equal(await page.getByRole('button', { name: 'Next scene' }).count(), scenes.length > 1 ? 1 : 0);
@@ -708,6 +708,78 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
     for (const [width, height] of [[1366, 768], [390, 844]]) {
       await page.setViewportSize({ width, height });
       for (const scene of scenes.slice(50, 57)) {
+        await page.goto(url + '#' + scene.id);
+        await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
+        if (process.env.KCS_SCREENSHOTS) {
+          await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `${scene.id}-${width}.png`), fullPage: true });
+        }
+      }
+    }
+  }
+  if (scenes.some(scene => scene.id === 'scene-64')) {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(url + '#scene-58');
+    await page.getByRole('button', { name: 'Check permissions' }).click();
+    assert.equal(await page.locator('#panel-content li').count(), 4);
+    await page.keyboard.press('Escape');
+    await page.goto(url + '#scene-59');
+    await page.getByRole('button', { name: 'No results', exact: true }).click();
+    await page.locator('#panel-content').getByText(/Refine your search/).waitFor();
+    await page.keyboard.press('Escape');
+    await page.goto(url + '#scene-60');
+    assert.equal(await page.locator('#visual li').count(), 11);
+    await page.getByRole('button', { name: 'More articles' }).click();
+    await page.locator('#panel-content').getByText(/irrelevant link inflates volume/).waitFor();
+    await page.keyboard.press('Escape');
+    await page.goto(url + '#scene-61');
+    await page.getByRole('button', { name: 'Tool problem' }).click();
+    await page.getByRole('heading', { name: 'Tool support' }).waitFor();
+    await page.goto(url + '#scene-62');
+    assert.equal(await page.locator('#visual summary').count(), 13);
+    await page.getByRole('searchbox', { name: 'Search FAQ' }).fill('duplicate');
+    await page.getByText('What if I accidentally create a duplicate?', { exact: true }).click();
+    await page.getByText(/approved duplicate reporting/).waitFor();
+    await page.getByRole('button', { name: 'Clear FAQ search' }).click();
+    assert.equal(await page.locator('#visual summary').count(), 13);
+    await page.goto(url + '#scene-63');
+    const checklist = page.locator('#visual input[type=checkbox]');
+    assert.equal(await checklist.count(), 10);
+    await checklist.first().check();
+    await page.reload();
+    assert.equal(await checklist.first().isChecked(), true);
+    await page.getByRole('button', { name: 'Reset checklist' }).click();
+    assert.equal(await checklist.first().isChecked(), false);
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.getByRole('button', { name: 'Course overview' }).isVisible(), false);
+    await page.getByRole('heading', { name: 'Understand and search' }).waitFor();
+    if (process.env.KCS_SCREENSHOTS) await page.pdf({ path: join(process.env.KCS_SCREENSHOTS, 'desk-aid.pdf'), format: 'Letter' });
+    await page.emulateMedia({ media: 'screen' });
+    await page.goto(url + '#scene-64');
+    await page.getByText('Solve for today. Capture for tomorrow. Improve for everyone.', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Open desk aid' }).click();
+    assert.equal(new URL(page.url()).hash, '#scene-63');
+    await page.getByRole('button', { name: 'Resources', exact: true }).click();
+    const titles = await page.locator('.library-index button').allTextContents();
+    assert.equal(titles.length, 14);
+    for (const title of titles) {
+      await page.getByRole('button', { name: title, exact: true }).click();
+      await page.getByRole('heading', { name: title, exact: true }).waitFor();
+      if (title === 'Practice ticket pack') {
+        assert.equal(await page.locator('#panel-content').getByText(/Library Search saved searches/).count(), 0);
+      }
+      if (title === 'Methodology references') assert.equal(await page.locator('#panel-content a').count(), 4);
+      await page.getByRole('button', { name: 'All resources', exact: true }).click();
+    }
+    await page.getByRole('button', { name: 'Quality checklist', exact: true }).click();
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('#canvas').isVisible(), false);
+    assert.equal(await page.locator('#panel-content li').count(), 12);
+    await page.emulateMedia({ media: 'screen' });
+    await page.keyboard.press('Escape');
+    for (const [width, height] of [[1366, 768], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      for (const scene of scenes.slice(57, 64)) {
         await page.goto(url + '#' + scene.id);
         await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');

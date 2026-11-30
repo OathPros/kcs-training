@@ -69,3 +69,9 @@
 - Staged browser tests passed for handoffs, known and escalated ticket closure, permission branches, assessment separation, evidence persistence and presenter-only debrief. The full save and close path for scene 53 and complete submissions for E2 and E3 remain final integration checks
 - GitHub Actions run 46427283080 verified and deployed scenes 01–50
 - Next action: finish scenes 58–64, printable desk aid and the Appendix C library, then exercise the remaining scenarios and run full integration checks
+
+## Module 9 and resources checkpoint
+
+- Implemented scenes 58–64, the searchable FAQ, printable desk aid, closing network and 14 offline learning resources with optional external methodology links
+- Both staged Cloud tests passed, including all resource panels, assessment separation, 13 FAQ entries, ten persisted desk-aid checks, print styling and the closing link
+- Next action: verify complete scene 53, E2 and E3 action paths, run a final presentation and accessibility sweep, correct issues and verify the deployed artifact

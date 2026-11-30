@@ -309,3 +309,33 @@ body:has(#kcs-course) { margin: 0; }
 #kcs-course .assessment select { font: inherit; margin: .25rem .45rem; min-height: 44px; max-width: 100%; }
 #kcs-course .workflow-errors li { margin-block: .25rem; }
 #kcs-course .workflow-errors li > button { text-align: start; }
+
+#kcs-course .adoption :is(details, section) + details { margin-block-start: .4rem; }
+#kcs-course .adoption summary, #kcs-course .print-resource summary { cursor: pointer; padding: .35rem .1rem; min-height: 44px; }
+#kcs-course .faq input { font: inherit; border: 1px solid var(--muted); padding: .45rem; margin-inline: .6rem; max-width: 100%; }
+#kcs-course .adoption .rollout-copy p { padding: .5rem .65rem; border-inline-start: 3px solid var(--brand-red); }
+#kcs-course .desk-aid-sheet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-block-end: .75rem; }
+#kcs-course .desk-aid-sheet section { border-inline-start: 3px solid var(--brand-red); padding-inline-start: .7rem; }
+#kcs-course .desk-aid-sheet h2 { font-size: clamp(1.2rem, 2vw, 1.6rem); }
+#kcs-course .closing .network-flow { min-height: 245px; }
+#kcs-course .closing > ul { display: flex; flex-wrap: wrap; gap: .3rem 1.65rem; padding: 0; list-style: none; font-weight: 650; font-size: 1.25rem; }
+#kcs-course .closing button:hover { background: var(--body); }
+#kcs-course .library-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .75rem; }
+#kcs-course .library-index button { text-align: start; color: var(--red-accessible); }
+
+@media (max-width: 640px) {
+  #kcs-course .desk-aid-sheet, #kcs-course .library-index { grid-template-columns: 1fr; }
+  #kcs-course .faq input { display: block; margin: .25rem 0; width: 100%; }
+}
+
+@media print {
+  #kcs-course { display: block; min-height: auto; color: #000; background: #fff; }
+  #kcs-course :is(.masthead, .controls, .module, .intro, .presenter, button, form) { display: none !important; }
+  #kcs-course .scene { padding: 0; width: 100%; }
+  #kcs-course h1 { font-size: 24pt; }
+  #kcs-course .desk-aid-sheet { display: block; }
+  #kcs-course .desk-aid-sheet section { break-inside: avoid; margin-block: .8rem; }
+  #kcs-course:has(dialog[open].print-resource) .canvas { display: none; }
+  #kcs-course dialog[open].print-resource { position: static; width: 100%; max-width: none; max-height: none; margin: 0; padding: 0; overflow: visible; }
+  #kcs-course dialog[open].print-resource::backdrop { background: none; }
+}

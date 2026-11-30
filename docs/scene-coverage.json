@@ -871,8 +871,10 @@
       "durationMinutes": 3,
       "objective": "Know go-live behaviours and when to seek help.",
       "acceptance": "All 12 source expectations covered and permission boundary visible.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Generic authorized and restricted action guidance. Both staged tests passed at desktop and mobile widths."
+      ],
       "issues": []
     },
     {
@@ -884,8 +886,10 @@
       "durationMinutes": 2,
       "objective": "Set realistic expectations for early adoption and maturation.",
       "acceptance": "No invented adoption curve or success data; all rollout expectations in Details.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: No-results guidance selectable. Both staged tests passed at desktop and mobile widths."
+      ],
       "issues": []
     },
     {
@@ -897,8 +901,10 @@
       "durationMinutes": 2,
       "objective": "Distinguish knowledge activity indicators from actual outcomes.",
       "acceptance": "All five behaviour and six outcome categories present; count-only success explicitly rejected.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Five behaviours and six outcomes; link quality explanation. Both staged tests passed at desktop and mobile widths."
+      ],
       "issues": []
     },
     {
@@ -910,8 +916,10 @@
       "durationMinutes": 2,
       "objective": "Know how to obtain coaching, tool support and guidance.",
       "acceptance": "All ten source support points accessible; configured contacts work, unknown contacts not invented.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Tool support route and guidance. Both staged tests passed at desktop and mobile widths."
+      ],
       "issues": []
     },
     {
@@ -923,8 +931,10 @@
       "durationMinutes": 3,
       "objective": "Address real operational concerns about adoption.",
       "acceptance": "All 13 questions searchable and answerable; no fabricated policy or claims; no private information recorded.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: All thirteen questions searchable and resettable. Both staged tests passed at desktop and mobile widths."
+      ],
       "issues": []
     },
     {
@@ -936,8 +946,10 @@
       "durationMinutes": 2,
       "objective": "Use a practical ticket-handling checklist after training.",
       "acceptance": "All ten items preserved, accessible; print version usable without application chrome; reset works.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Ten checks, reload, reset and print without chrome. Both staged tests passed at desktop and mobile widths."
+      ],
       "issues": []
     },
     {
@@ -949,8 +961,10 @@
       "durationMinutes": 1,
       "objective": "Retain three practical decisions and shared knowledge mindset.",
       "acceptance": "Opening visual narrative completes; all three actions and exact source closing statement visible; navigation remains usable.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Exact closing statement and working link to desk aid. Both staged tests passed at desktop and mobile widths."
+      ],
       "issues": []
     }
   ],

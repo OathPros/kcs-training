@@ -10,6 +10,8 @@ import { renderCreate } from "./models/create.js";
 import { renderArticlePractice } from "./models/article-practice.js";
 import { renderGovernance } from "./models/governance.js";
 import { renderApplication } from "./models/application.js";
+import { renderAdoption } from "./models/adoption.js";
+import { libraryView } from "./models/library.js";
 
 const root = document.querySelector('#kcs-course');
 const get = id => root.querySelector('#' + id);
@@ -53,6 +55,7 @@ const ui = {
   get explore() { return state.mode === 'explore' && !presenter; },
   get presenting() { return presenter; },
   panel: showPanel,
+  go: id => navigate(id),
   activity: () => structuredClone(state.activities[scene.id] ?? {}),
   keep(activity) {
     state.activities[scene.id] = activity;
@@ -88,7 +91,7 @@ function paused() {
   return (scene.liveDemo && activity.paused) || (scene.slide === 45 && activity.break);
 }
 
-const moduleRenderers = [null, renderIntroduction, renderMethodology, renderTicketScene, renderReuse, renderImprove, renderCreate, renderGovernance, renderApplication];
+const moduleRenderers = [null, renderIntroduction, renderMethodology, renderTicketScene, renderReuse, renderImprove, renderCreate, renderGovernance, renderApplication, renderAdoption];
 
 function render() {
   const number = scenes.indexOf(scene) + 1;
@@ -176,6 +179,7 @@ function showPanel(title, content) {
 }
 
 panel.addEventListener('close', () => {
+  panel.classList.remove('print-resource');
   if (opener instanceof HTMLElement && !opener.hidden) opener.focus();
 });
 
@@ -272,6 +276,26 @@ function overview() {
   showPanel('Course overview', tools);
 }
 
+function library() {
+  const index = () => libraryView(scenes, open);
+  function open(title, content) {
+    get('panel-title').textContent = title;
+    panel.classList.add('print-resource');
+    const back = element('button', 'All resources');
+    back.addEventListener('click', () => {
+      get('panel-title').textContent = 'Learning resources';
+      panel.classList.remove('print-resource');
+      panelContent.replaceChildren(index());
+      panelContent.querySelector('button').focus();
+    });
+    const print = element('button', 'Print or save as PDF', { class: 'primary print-action' });
+    print.addEventListener('click', () => window.print());
+    panelContent.replaceChildren(back, ...content, print);
+    back.focus();
+  }
+  showPanel('Learning resources', [index()]);
+}
+
 function notes() {
   const url = new URL(location.href);
   url.searchParams.set('presenter', '1');
@@ -328,6 +352,7 @@ get('previous').addEventListener('click', () => move(-1));
 get('next').addEventListener('click', () => move(1));
 get('reveal').addEventListener('click', advance);
 get('overview').addEventListener('click', overview);
+get('library').addEventListener('click', library);
 get('details').addEventListener('click', details);
 get('notes').addEventListener('click', notes);
 get('mode').addEventListener('click', () => {

@@ -30,6 +30,10 @@ files=(
   data/governance-source.js
   data/application.js
   data/application-source.js
+  data/adoption.js
+  data/adoption-source.js
+  data/faq.js
+  data/references.js
   js/app.js
   js/elements.js
   js/models/network.js
@@ -45,6 +49,8 @@ files=(
   js/models/article-practice.js
   js/models/governance.js
   js/models/application.js
+  js/models/adoption.js
+  js/models/library.js
 )
 for file in "${files[@]}"; do
   install -Dm644 "$file" "$target/$file"
