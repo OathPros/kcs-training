@@ -466,5 +466,84 @@ test('Staged Pages checkpoint works at the repository subpath', async t => {
       }
     }
   }
+  if (scenes.some(scene => scene.id === 'scene-45')) {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(url + '#scene-36');
+    await page.getByRole('button', { name: 'Access fix', exact: true }).click();
+    await page.getByRole('button', { name: 'Compare the source title' }).click();
+    await page.getByText('How to request access to the reporting portal', { exact: true }).waitFor();
+    await page.goto(url + '#scene-37');
+    await page.getByRole('button', { name: 'The VPN server is probably failing' }).click();
+    assert.equal(await page.locator('.learning-article').getByText('The VPN server is probably failing').count(), 0);
+    await page.goto(url + '#scene-38');
+    await page.getByRole('button', { name: 'Windows 11', exact: true }).click();
+    await page.locator('.learning-article').getByText('Windows 11', { exact: true }).waitFor();
+    await page.goto(url + '#scene-39');
+    await page.getByRole('button', { name: 'Check the missing step' }).click();
+    await page.getByText(/Insufficient to solve/).waitFor();
+    await page.goto(url + '#scene-40');
+    await page.getByRole('button', { name: 'Not verified', exact: true }).click();
+    await page.getByText('Unknown. Retain any verified resolution').waitFor();
+    await page.goto(url + '#scene-41');
+    await page.getByRole('button', { name: 'Open content checklist' }).click();
+    assert.equal(await page.locator('#panel-content li').count(), 12);
+    await page.keyboard.press('Escape');
+    await page.goto(url + '#scene-42');
+    await page.getByRole('button', { name: 'Read the structured article' }).click();
+    assert.equal(await page.locator('#panel-content ol li').count(), 4);
+    await page.keyboard.press('Escape');
+    await page.goto(url + '#scene-43');
+    await page.getByRole('button', { name: 'Sufficient when verified', exact: true }).click();
+    await page.getByText(/The approved procedure is necessary/).waitFor();
+    await page.getByRole('button', { name: 'Presentation', exact: true }).click();
+    await page.goto(url + '#scene-44');
+    await page.getByRole('button', { name: 'Pause for live demonstration' }).click();
+    await page.getByRole('button', { name: 'Resume course' }).click();
+    await page.getByRole('button', { name: 'Explore', exact: true }).click();
+    await page.goto(url + '#scene-45');
+    assert.equal(await page.getByRole('button', { name: 'Open article editor' }).count(), 0);
+    await page.getByRole('button', { name: 'Example Forms submit unavailable' }).click();
+    await page.getByRole('button', { name: 'Record a knowledge gap' }).click();
+    await page.getByRole('button', { name: 'Open article editor' }).click();
+    await page.getByRole('button', { name: 'Preview article' }).click();
+    await page.getByText(/Complete all fields except Cause/).waitFor();
+    const inputs = {
+      'Title': 'Example Forms Submit unavailable in Preview', 'Issue': 'Submit is unavailable on the shared draft in Preview',
+      'Environment': 'Example Forms with shared draft and approved edit entitlement',
+      'Resolution': 'Verify edit entitlement, switch the sample to Edit, then verify simulated confirmation',
+      'Cause if known': 'Preview is read-only', 'Search terms': 'Preview submit unavailable',
+    };
+    for (const [label, value] of Object.entries(inputs)) await page.getByRole('textbox', { name: label, exact: true }).fill(value);
+    for (const [label, value] of [['Confidence', 'Not validated'], ['Audience', 'Internal'], ['Classification', 'Application support']]) {
+      await page.getByRole('combobox', { name: label, exact: true }).selectOption(value);
+    }
+    await page.getByRole('textbox', { name: 'Issue', exact: true }).fill('Taylor Example cannot submit');
+    await page.getByRole('button', { name: 'Preview article' }).click();
+    await page.getByText(/Remove ticket-specific/).waitFor();
+    await page.getByRole('textbox', { name: 'Issue', exact: true }).fill(inputs.Issue);
+    await page.getByRole('button', { name: 'Preview article' }).click();
+    await page.getByRole('button', { name: 'Save article' }).click();
+    await page.getByRole('button', { name: 'Find saved article' }).click();
+    await page.locator('.article-reader').getByRole('heading', { name: inputs.Title }).waitFor();
+    await page.getByRole('button', { name: 'Link saved article' }).click();
+    await page.getByRole('button', { name: 'Submit article' }).click();
+    await page.getByRole('button', { name: 'Review model article' }).click();
+    await page.getByRole('heading', { name: 'Model article' }).waitFor();
+    await page.reload();
+    await page.getByText('Linked to C-T01', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Reset workspace' }).click();
+    assert.equal(await page.getByText('Linked to C-T01', { exact: true }).count(), 0);
+    for (const [width, height] of [[1366, 768], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      for (const scene of scenes.slice(35, 45)) {
+        await page.goto(url + '#' + scene.id);
+        await page.getByRole('heading', { name: scene.headline, exact: true }).waitFor();
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, scene.id + ' horizontal overflow');
+        if (process.env.KCS_SCREENSHOTS) {
+          await page.screenshot({ path: join(process.env.KCS_SCREENSHOTS, `${scene.id}-${width}.png`), fullPage: true });
+        }
+      }
+    }
+  }
   assert.deepEqual(errors, []);
 });

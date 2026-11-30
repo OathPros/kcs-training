@@ -541,8 +541,10 @@
       "durationMinutes": 2,
       "objective": "Write concise, specific and findable titles.",
       "acceptance": "All five pairs shown verbatim; no customer name/ticket number in improved title.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Access fix example and model title. Both staged tests passed and horizontal layout checked at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -554,8 +556,10 @@
       "durationMinutes": 2,
       "objective": "Write issue statements from observed requestor context.",
       "acceptance": "Issue contains observed experience, not guessed cause; all examples readable.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Assumed cause excluded from the Issue field. Both staged tests passed and horizontal layout checked at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -567,8 +571,10 @@
       "durationMinutes": 2,
       "objective": "Identify conditions that affect applicability.",
       "acceptance": "Selected relevant details populate field; no unnecessary customer-specific data.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Selected environment appears in the article. Both staged tests passed and horizontal layout checked at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -580,8 +586,10 @@
       "durationMinutes": 3,
       "objective": "Write actionable, safe and verifiable resolution steps.",
       "acceptance": "Missing approved procedure cannot be marked sufficient; all source resolution requirements accessible.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Required procedure blocks sufficient-to-solve status. Both staged tests passed and horizontal layout checked at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -593,8 +601,10 @@
       "durationMinutes": 2,
       "objective": "Separate verified cause from symptom and unknowns.",
       "acceptance": "No assumption stored as fact; unknown branch does not block valid known resolution.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Unknown cause preserves a usable known resolution. Both staged tests passed and horizontal layout checked at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -606,8 +616,10 @@
       "durationMinutes": 2,
       "objective": "Locate and understand the actual content standard.",
       "acceptance": "All source categories present; actual standard link is configurable and verified or clearly not supplied.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Twelve checklist items available. Both staged tests passed and horizontal layout checked at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -619,8 +631,10 @@
       "durationMinutes": 3,
       "objective": "Identify why structured knowledge is more reusable.",
       "acceptance": "Both source articles verbatim in canvas or expanded view; caveat visible on normal reveal; no false “perfect” status.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Structured article shows all four numbered steps. Both staged tests passed and horizontal layout checked at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -632,8 +646,10 @@
       "durationMinutes": 2,
       "objective": "Balance sufficiency with accuracy, not perfection.",
       "acceptance": "Sufficiency is not a word-count target; unsafe/unverified advice never passes.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Sufficiency explanation preserves mandatory procedure. Both staged tests passed and horizontal layout checked at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -645,8 +661,10 @@
       "durationMinutes": 4,
       "objective": "Create a knowledge article from a ticket and verify association.",
       "acceptance": "Every action in source demonstrable or marked not applicable; save and link distinct states; no real write integration.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Live pause and resume. Both staged tests passed and horizontal layout checked at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {
@@ -658,8 +676,10 @@
       "durationMinutes": 5,
       "objective": "Create an independently useful structured article from ticket evidence.",
       "acceptance": "All source exercise steps captured; invalid/missing necessary content flagged; saved article and ticket association visible; reset clears draft.",
-      "status": "not_started",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "2026-11-30 Codex Cloud Chromium: Search gate, required/privacy checks, locate saved article, link, debrief, recovery and reset. Both staged tests passed and horizontal layout checked at 1366 and 390 pixels."
+      ],
       "issues": []
     },
     {

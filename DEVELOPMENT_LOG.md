@@ -48,3 +48,10 @@
 - Both staged Cloud tests passed, including the eight decision situations, all six anatomy fields and desktop and mobile overflow checks
 - GitHub run 46425820403 found an opening-scene vertical overflow on the CI browser at 1366×768. Added a compact projection layout for short desktop viewports and will verify it on the next Actions run
 - Next action: implement article field practice, structure comparisons and fixture C's search, draft, verification, save and link flow in scenes 36–45
+
+## Module 6 creation checkpoint
+
+- Completed scenes 36–45, from title and field practice through the creation demonstration and fixture C exercise
+- Both staged Cloud tests passed. Tested missing information and private-data rejection, search before draft, required metadata, saved article discovery, linking, debrief, refresh and reset
+- GitHub Actions run 46426315669 verified the compact projection layout and deployed scenes 01–35
+- Next action: complete scenes 46–50 with independent confidence and audience controls, unresolved knowledge, competency permissions, privacy review and article quality checks

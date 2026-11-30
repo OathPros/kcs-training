@@ -7,6 +7,7 @@ import { renderTicketScene, workflowDiagram } from "./models/tickets.js";
 import { renderReuse } from "./models/reuse.js";
 import { renderImprove } from "./models/improve.js";
 import { renderCreate } from "./models/create.js";
+import { renderArticlePractice } from "./models/article-practice.js";
 
 const root = document.querySelector('#kcs-course');
 const get = id => root.querySelector('#' + id);
@@ -96,7 +97,7 @@ function render() {
   get('intro').textContent = scene.intro ?? '';
   get('intro').hidden = !scene.intro;
   const visibleStep = ui.explore ? scene.steps.length : step();
-  get('visual').replaceChildren(scene.component === 'network' ? renderNetwork(visibleStep) : moduleRenderers[scene.module](scene, visibleStep, ui));
+  get('visual').replaceChildren(scene.component === 'network' ? renderNetwork(visibleStep) : scene.module === 6 && scene.slide >= 36 ? renderArticlePractice(scene, visibleStep, ui) : moduleRenderers[scene.module](scene, visibleStep, ui));
   get('position').textContent = `Scene ${scene.slide} of ${scenes.length}`;
   get('progress').max = scenes.length;
   get('progress').value = number;
